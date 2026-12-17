@@ -1126,7 +1126,7 @@ const ConfUI = (() => {
       case 'tab': cfg.active = +el.dataset.i; upd(['measure']); c.res(); break;
       case 'addshape': cfg.shapes.push(newShape('rect', cfg.shapes.length + 1)); cfg.active = cfg.shapes.length - 1; upd(['measure']); c.res(); break;
       case 'shapetype': { BAT_FOCUS = ''; const n = s.n; cfg.shapes[cfg.active] = newShape(el.dataset.t, n); upd(['measure']); c.res(); break; }
-      case 'wall': s.wall[+el.dataset.i] = el.checked; break;
+      case 'wall': s.wall[+el.dataset.i] = el.checked; upd(['measure']); c.res(); break;
       case 'splash': s.splash[+el.dataset.i] = el.checked; upd(['measure']); c.res(); break;
       case 'rot': s.rot += +el.dataset.d; upd(['measure']); break;
       case 'reset': { const n = s.n; cfg.shapes[cfg.active] = newShape(s.type, n); upd(['measure']); c.res(); break; }
