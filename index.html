@@ -778,6 +778,14 @@ function shapeSVG(s, color, W, H) {
       '<line x1="' + f(X1 + ux * 4) + '" y1="' + f(Y1 + uy * 4) + '" x2="' + f(X2 + ux * 4) + '" y2="' + f(Y2 + uy * 4) + '" stroke="#000" stroke-width="4"/>');
     if (l > 90) { const sx = mx + ux * (BG + BT / 2), sy = my + uy * (BG + BT / 2), ang = Math.abs(ux) > Math.abs(uy) ? -90 : 0; strips.push('<g transform="rotate(' + ang + ' ' + f(sx) + ' ' + f(sy) + ')"><rect x="' + f(sx - 37) + '" y="' + f(sy - 10) + '" width="74" height="20" rx="4" fill="#fff"/><text x="' + f(sx) + '" y="' + f(sy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#222">Backsplash</text></g>'); }
   });
+  splIdx.forEach((ei, k) => {
+    if (err || !s.wall || !s.wall[k] || spl[ei] !== undefined) return;
+    const [x1, y1] = poly[ei], [x2, y2] = poly[(ei + 1) % poly.length];
+    const X1 = ox + x1 * sc, Y1 = oy + y1 * sc, X2 = ox + x2 * sc, Y2 = oy + y2 * sc, mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2, cx = ox + w * sc / 2, cy = oy + h * sc / 2, fm = n => n.toFixed(1);
+    let ux = Y2 - Y1, uy = -(X2 - X1); const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
+    if ((mx + ux - cx) * (mx - cx) + (my + uy - cy) * (my - cy) < 0) { ux = -ux; uy = -uy; }
+    strips.push('<line x1="' + fm(X1 + ux * 4) + '" y1="' + fm(Y1 + uy * 4) + '" x2="' + fm(X2 + ux * 4) + '" y2="' + fm(Y2 + uy * 4) + '" stroke="#000" stroke-width="4"/>');
+  });
   const lab = (i, t, val) => {
     const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
     const X1 = ox + x1 * sc, Y1 = oy + y1 * sc, X2 = ox + x2 * sc, Y2 = oy + y2 * sc;
