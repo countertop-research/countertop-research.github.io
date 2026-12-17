@@ -655,7 +655,7 @@ const SHAPE_DEFS = {
 };
 function newShape(type, n) {
   const d = SHAPE_DEFS[type || 'rect'];
-  return { type: type || 'rect', dims: d.sides.map(s => s[2]), wall: [false, false, false, false, false, false], splash: [false, false, false, false, false, false], bsh: [4, 4, 4, 4, 4, 4], rot: 0, n: n || 1 };
+  return { type: type || 'rect', dims: d.sides.map(s => s[2]), wall: [false, false, false, false, false, false], splash: [false, false, false, false, false, false], bsh: [6, 6, 6, 6, 6, 6], rot: 0, n: n || 1 };
 }
 function newConfig(colors) {
   return {
@@ -679,6 +679,8 @@ function shapeError(s) {
     for (let i = 0; i < 6; i++) { const v = s.dims[i]; if (!(v >= 12 && v <= 300)) return 'Enter ' + 'ABCDEF'[i] + ' between 12 and 300 inches.'; }
     if (!(a > b && e > f)) return 'Wing edges A and E must be longer than their depths B and F.';
     if (d < Math.max(b, f) * BAT_C) return 'D is too short for the wings. Enter at least ' + Math.ceil(Math.max(b, f) * BAT_C) + ' in.';
+    const dMax = Math.min(a * BAT_S + b * BAT_C, e * BAT_S + f * BAT_C);
+    if (d > dMax) return 'D is too long for the wings. Enter at most ' + Math.floor(dMax) + ' in.';
     return '';
   }
   const [a, b, c, d] = s.dims;
@@ -802,19 +804,19 @@ function batPoly(dims) {
   const L = (u, v) => [-u * BAT_C + v * BAT_S, u * BAT_S + v * BAT_C];
   const R = (u, v) => [c + u * BAT_C - v * BAT_S, u * BAT_S + v * BAT_C];
   const cl = (u, m) => Math.max(0, Math.min(m, u));
-  const right = d <= f / BAT_C ? [R(cl((d - f * BAT_C) / BAT_S, e), f)] : [[c, f / BAT_C], [c, d]];
-  const left = d <= b / BAT_C ? [L(cl((d - b * BAT_C) / BAT_S, a), b)] : [[0, d], [0, b / BAT_C]];
+  const right = [R(cl((d - f * BAT_C) / BAT_S, e), f)];
+  const left = [L(cl((d - b * BAT_C) / BAT_S, a), b)];
   return [L(a, 0), [0, 0], [c, 0], R(e, 0), R(e, f)].concat(right, left, [L(a, b)]);
 }
 const hasBat = cfg => cfg.shapes.some(s => s.type === 'bat');
-const bshVal = (s, i) => (s.bsh && s.bsh[i]) || 4;
+const bshVal = (s, i) => (s.bsh && s.bsh[i]) || 6;
 const bshField = (s, i) => s.splash[i] ? '<label class="bsl" for="bsh' + i + '">Backsplash Height (in.)</label><input id="bsh' + i + '" class="dim bsh" inputmode="numeric" data-bsh="' + i + '" value="' + bshVal(s, i) + '">' : '';
 function batRows(s) {
-  const f = (i, L, label, splash) => '<div class="mrow"><div class="ml"><b>' + L + '</b> <label for="dim' + i + '">' + label + '</label><input id="dim' + i + '" class="dim" inputmode="numeric" data-dim="' + i + '" value="' + s.dims[i] + '"' + (i === 3 ? ' aria-describedby="dhelp"' : '') + '></div><div class="mc">' + (splash ? '<label class="cb"><input type="checkbox" data-act="splash" data-i="' + i + '" ' + (s.splash[i] ? 'checked' : '') + '><span></span>Add same-material backsplash</label>' + bshField(s, i) : '') + '</div></div>';
-  return '<div class="bw"><div class="bwg">LEFT WING</div>' + f(0, 'A', 'Outer edge (in.)', 1) + f(1, 'B', 'Wing depth (in.)', 0) +
+  const f = (i, L, label, splash, wall) => '<div class="mrow"><div class="ml"><b>' + L + '</b> <label for="dim' + i + '">' + label + '</label><input id="dim' + i + '" class="dim" inputmode="numeric" data-dim="' + i + '" value="' + s.dims[i] + '"' + (i === 3 ? ' aria-describedby="dhelp"' : '') + '></div><div class="mc">' + (wall ? '<label class="cb"><input type="checkbox" data-act="wall" data-i="' + i + '" ' + (s.wall[i] ? 'checked' : '') + '><span></span>Side against wall</label>' : '') + (splash ? '<label class="cb"><input type="checkbox" data-act="splash" data-i="' + i + '" ' + (s.splash[i] ? 'checked' : '') + '><span></span>Add same-material backsplash</label>' + bshField(s, i) : '') + '</div></div>';
+  return '<div class="bw"><div class="bwg">LEFT WING</div>' + f(0, 'A', 'Outer edge (in.)', 1) + f(1, 'B', 'Wing depth (in.)', 0, 1) +
     '<div class="bwg">CENTER</div>' + f(2, 'C', 'Back edge (in.)', 1) + f(3, 'D', 'Center depth (in.)', 0) +
     '<p class="bwh" id="dhelp">Measure from the front edge to the back in the center of your countertop. This may be the same as your wing depths.</p><a href="#" class="bwlk" data-act="howd">Where do I measure D?</a>' +
-    '<div class="bwg">RIGHT WING</div>' + f(4, 'E', 'Outer edge (in.)', 1) + f(5, 'F', 'Wing depth (in.)', 0) + '</div>';
+    '<div class="bwg">RIGHT WING</div>' + f(4, 'E', 'Outer edge (in.)', 1) + f(5, 'F', 'Wing depth (in.)', 0, 1) + '</div>';
 }
 /* mode: '' full drawing with guides and values, 'label' guides with letters only, 'mini' outline only */
 function batSVG(s, color, err, mode) {
@@ -1100,7 +1102,7 @@ const ConfUI = (() => {
   function onInput(e) {
     const c = bindState.ctx, t = e.target;
     if (t.id === 'rmsq' || t.id === 'bssq') { const cfg = cx(c.cfg), v = Number(String(t.value).replace(/[^0-9.]/g, '')) || 0; if (t.id === 'rmsq') { cfg.rmSq = v; const o = $('#rmcalc'); if (o) o.innerHTML = rmCalc(v, cfg.rmMat); } else { cfg.bsSq = v; const o = $('#bscalc'); if (o) o.innerHTML = rmCalc(v, cfg.bsMat); } c.res(); return; }
-    if (t.dataset.bsh !== undefined) { const s = c.cfg.shapes[c.cfg.active]; s.bsh = s.bsh || [4, 4, 4, 4, 4, 4]; s.bsh[+t.dataset.bsh] = Number(t.value.replace(/[^0-9.]/g, '')) || 0; live(); return; }
+    if (t.dataset.bsh !== undefined) { const s = c.cfg.shapes[c.cfg.active]; s.bsh = s.bsh || [6, 6, 6, 6, 6, 6]; s.bsh[+t.dataset.bsh] = Number(t.value.replace(/[^0-9.]/g, '')) || 0; live(); return; }
     if (t.dataset.dim !== undefined) { const s = c.cfg.shapes[c.cfg.active]; s.dims[+t.dataset.dim] = Number(t.value.replace(/[^0-9.]/g, '')) || 0; live(); const rs = $('[data-act="reset"]'); if (rs) rs.disabled = false; }
     else if (t.id === 'cq') { UI.q = t.value; UI.shown = 12; upd(['color']); const i = $('#cq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   }
