@@ -1,0 +1,1507 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Countertops Dotcom Prototype Desktop · Batwing</title>
+<meta name="claude:search" content="A clickable desktop prototype of a custom granite countertop shopping flow: product page, configurator with a batwing island shape, measurement entry, a How to Measure drawer, an estimate cart and a placeholder checkout. A person designs a countertop, enters measurements and sees the price update. Styled like a home improvement retail website with an orange accent.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>:root{--o:#f96302;--o-edge:#c14c00;--tx:#333;--tx2:#757575;--ln:#ccc;--pg:#f5f5f5;--card:#fff;--blue:#3e7697;--g:#00873c;--g2:#00ae4d;--info:#e3f7f6;--pbar:#1d1c1a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--pg);color:var(--tx);font:14px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--blue)}
+img{max-width:100%}
+sup{font-size:.55em;vertical-align:top;line-height:1.2;margin-left:1px}
+s{color:var(--tx2)}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #1a73e8;outline-offset:2px}
+/* prototype bar */
+.pbar{position:sticky;top:0;z-index:40;background:var(--pbar);color:#fff;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font-size:12px}
+.pbar b{margin-right:auto;font-weight:700}
+.pbar select,.pbar button{font:inherit;font-size:12px;background:#33312e;color:#fff;border:1px solid #55524c;border-radius:4px;padding:4px 8px}
+.pbar label{display:flex;gap:6px;align-items:center}
+#phone{position:relative}
+body.phone{background:#2b2a27;display:flex;flex-direction:column;min-height:100vh}
+body.phone #phone{width:min(430px,100%);height:calc(100vh - 80px);min-height:560px;margin:12px auto;overflow:auto;border-radius:30px;border:8px solid #111;background:var(--pg);transform:translateZ(0);overscroll-behavior:contain}
+body.phone .mo{position:absolute}
+/* header */
+.topstrip{background:var(--o);color:#fff;text-align:center;font-size:11px;font-weight:700;padding:2px 8px}
+.hdr{background:#fff}
+.hdr-row{display:flex;align-items:center;gap:20px;padding:10px 40px;max-width:1440px;margin:0 auto}
+.logo img{width:54px;height:auto;display:block}
+.loc{white-space:nowrap}.loc em{color:var(--g);font-style:normal;font-weight:700}
+.hsearch{flex:1;display:flex;max-width:640px}
+.hsearch input{flex:1;border:0;background:#f0f0f0;padding:10px 12px;font:inherit;min-width:0}
+.hsearch button{background:var(--o);border:0;color:#fff;width:44px}
+.hicons{display:flex;gap:22px;margin-left:auto}
+.hicons span,.hicons a{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--tx);text-decoration:none;position:relative}
+.cnt{position:absolute;top:-4px;right:-2px;background:var(--o);color:#fff;border-radius:9px;font-style:normal;font-size:10px;padding:0 5px}
+.depts{background:#f3f0ec;display:flex;gap:26px;padding:9px 40px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.depts span{color:#2f2a22}
+/* page */
+main{max-width:1280px;margin:0 auto;padding:12px 24px 40px}
+.bc{font-size:12px;color:var(--tx2);padding:8px 0}.bc a{color:var(--tx2);text-decoration:underline}
+.card{background:var(--card);padding:16px 20px;margin-bottom:12px;border-radius:3px}
+h1{font-size:40px;line-height:1.2;margin:0 0 8px;color:#222}
+h2{font-size:30px;line-height:1.25;margin:0 0 8px;color:#222}
+h3{font-size:20px;margin:0 0 8px;color:#222}
+.primary{display:inline-block;background:var(--o);color:#fff;border:0;border-bottom:3px solid var(--o-edge);padding:13px 18px;font-size:18px;font-weight:700;width:100%;text-align:center;text-decoration:none;border-radius:0;margin-top:8px}
+.primary:active{transform:translateY(2px);border-bottom-width:1px}
+a.primary{width:auto}
+.ghostb{background:#fff;border:2px solid var(--o);color:var(--o);padding:8px 16px;font-weight:700;border-radius:0;display:inline-block}
+.lnk{font-size:13px}
+.err{color:#c0392b;font-size:13px}
+.sv{color:var(--g2);font-size:12px}
+.fine{font-size:12px;color:var(--tx2)}
+.q{margin:12px 0 4px;font-weight:700}
+/* radios & checks */
+.rad{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;position:relative}
+.rad input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
+.rad .dot{flex:0 0 20px;height:20px;border:2px solid #222;border-radius:50%;margin-top:2px;position:relative;background:#fff}
+.rad input:checked+.dot{border-color:var(--o);background:var(--o)}
+.rad input:checked+.dot::after{content:"";position:absolute;inset:4px;background:#fff;border-radius:50%}
+.rad input:focus-visible+.dot{outline:2px solid #1a73e8;outline-offset:2px}
+.rl b{font-size:13px;font-weight:700}.rl i{display:block;font-size:12px}
+.cb{display:flex;gap:8px;align-items:center;font-size:12px;margin:4px 0;position:relative;cursor:pointer}
+.cb input{position:absolute;opacity:0;width:16px;height:16px;margin:0}
+.cb span{width:16px;height:16px;border:1.5px solid #777;border-radius:2px;flex:0 0 16px;background:#fff}
+.cb input:checked+span{background:var(--o);border-color:var(--o)}
+.cb input:checked+span::after{content:"\2713";color:#fff;font-size:12px;display:block;text-align:center;line-height:13px}
+.ico-i{display:inline-flex;width:15px;height:15px;border:1.5px solid #333;border-radius:50%;font-size:10px;font-weight:700;align-items:center;justify-content:center;font-style:normal;flex:0 0 auto}
+.det{font-size:12px;font-weight:400;color:#222;text-decoration:underline;margin-left:6px;display:inline-flex;gap:4px;align-items:center}
+/* stepper */
+.step{display:inline-flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden;background:#fff;margin-top:12px}
+.step button{width:42px;height:38px;border:0;background:#fff;font-size:20px}
+.step input{width:44px;text-align:center;border:0;border-inline:1px solid var(--ln);font:inherit;background:#fff;color:#000}
+/* conf layout */
+.conf-g{display:grid;grid-template-columns:minmax(0,1fr) 367px;gap:24px;align-items:start}
+.conf-side{position:sticky;top:44px}
+.psum{background:#fafafa;padding:16px}
+.locbox{border:2px solid var(--o);padding:10px 14px;display:inline-block;font-size:12px;margin:8px 0}
+.mo.how{background:rgba(0,0,0,.45)}
+.mo.drawer.how .mo-b{padding:0;max-width:500px;width:100%;border-radius:0;box-shadow:-8px 0 24px rgba(0,0,0,.25);animation:hmin .22s ease-out}
+@keyframes hmin{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.hm-hd{position:sticky;top:0;background:#fff;border-bottom:1px solid #8a8a8a;padding:22px 28px 14px;z-index:2}
+.hm-hd h3{font-size:34px;font-weight:600;margin:0;color:#333;line-height:1.2}
+.hm-hd .x{top:14px;right:18px;font-size:34px}
+.hm-bd{padding:26px 28px 40px;font-size:16px;color:#222}
+.hm-p{font-size:16px;line-height:1.6;margin:0 0 22px;color:#222}
+.hm-t{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.hm-tile{border:1px solid #ccc;background:#fff;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:#222;min-height:92px;justify-content:center}
+.hm-tile svg{width:76px;height:auto;max-height:50px}
+.hm-tile.on{border:2px solid var(--o);color:var(--o);padding:13px 3px 11px}
+.hm-need{background:#f5f5f5;padding:16px 20px;margin-bottom:22px}
+.hm-need h4{font-size:24px;font-weight:600;margin:0 0 14px;color:#222}
+.hm-tp{display:flex;align-items:center;gap:16px;font-size:16px}
+.hm-s{display:grid;grid-template-columns:54px 1fr;gap:16px;margin-bottom:26px}
+.hm-n{width:50px;height:50px;border:3px solid var(--o);border-radius:50%;color:var(--o);font-size:28px;display:flex;align-items:center;justify-content:center;line-height:1}
+.hm-s p{margin:2px 0 8px;line-height:1.6;font-size:16px}
+.hmf{display:block;width:100%;max-width:330px;height:auto;margin:6px 0 0}
+.hm-h{margin:30px 0 22px;line-height:1.6}
+.hm-ph{display:flex;align-items:center;gap:6px;font-size:18px;margin:0}
+.hm-ph a{color:var(--blue)}
+.m .hm-hd h3{font-size:28px}.m .hm-bd{padding:20px 16px 32px}.m .hm-t{gap:8px}.m .hm-tile{font-size:12px}.m .hm-hd{padding:18px 16px 12px}
+#modal .mo.drawer.how{justify-content:flex-end;align-items:stretch;padding:0}
+#modal .mo.drawer.how .mo-b{height:100%;max-height:100%;margin:0}
+
+.mo.store .mo-b{max-width:900px;padding:30px 36px 26px}
+.mo.store h3{font-size:34px;font-weight:600;margin:4px 0 14px;color:#333;line-height:1.2}
+.el-p{font-size:16px;margin:8px 0 18px;color:#333}
+.el-z{display:flex;gap:12px;align-items:stretch;margin-bottom:18px;flex-wrap:wrap}
+.el-z input{width:190px;height:44px;border:1px solid #999;padding:0 14px;font:inherit;font-size:16px;background:#fff!important;color:#000!important}
+.el-up{width:200px;height:44px;border:2px solid #000;background:#fff;font-weight:700;font-size:16px;color:#333}
+.el-c{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.el-card{text-align:left;border:1px solid #ccc;background:#fff;padding:16px;font-size:15px;line-height:1.6;color:#333;min-height:112px;display:block}
+.el-card.on{border:2px solid var(--o);padding:15px}
+.el-card b{display:block;margin-bottom:12px}
+.el-more{display:inline-block;margin-top:16px;color:var(--blue);font-size:16px}
+.sm-z{display:flex;align-items:stretch;background:#eee;border:1px solid #ddd;border-top:3px solid #ddd;padding-right:0}
+.sm-z label{padding:0 12px;font-style:italic;font-size:16px;color:#333;align-self:center;white-space:nowrap}
+.sm-z input{flex:1;border:0;padding:0 12px;font:inherit;font-size:18px;background:#fff!important;color:#000!important;min-width:0;height:44px;margin:4px 0}
+.sm-go{width:46px;background:var(--o);color:#fff;border:0;border-radius:3px;margin:4px 0;display:flex;align-items:center;justify-content:center}
+.sm-n{padding:10px 20px;font-weight:600;border:1px solid #ddd;border-top:0;font-size:16px;color:#222}
+.sm-l{max-height:340px;overflow:auto;border:1px solid #ddd;border-top:3px solid #eee}
+.sm-i{display:flex;justify-content:space-between;gap:16px;padding:10px 20px;border-top:3px solid #eee;font-size:14px;line-height:1.7;color:#222}
+.sm-i:first-child{border-top:0}
+.sm-b{align-self:center;flex:0 0 190px;height:46px;border:2px solid #555;background:#fff;color:#444;font-size:15px}
+.sm-map{color:#000;text-decoration:none;font-weight:500}
+.sm-f{text-align:right;margin-top:12px;font-size:16px}.sm-f a{color:#222;text-decoration:none}
+.m .el-c{grid-template-columns:1fr}.m .sm-i{flex-direction:column}.m .sm-b{flex:0 0 auto;width:100%}.m .sm-z{flex-wrap:wrap}.m .sm-z label{padding:8px 12px}.m .mo.store .mo-b{padding:24px 16px}.m .mo.store h3{font-size:26px}
+.locbox{margin-bottom:6px}
+
+.locbox b{display:block}.locbox div{margin-bottom:8px}
+.csec{background:#fff;padding:25px 24px;margin-bottom:12px;border-radius:3px}
+.csec h2{font-size:30px}
+.sec-h{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.how{font-size:13px;display:inline-flex;gap:6px;align-items:center;color:var(--blue)}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;color:var(--tx2)}
+.tab.on{border-color:var(--o);color:#222;font-weight:700}
+.mbox{display:grid;grid-template-columns:288px minmax(0,1fr);border:1px solid var(--ln);margin-top:0}
+.m-l{padding:12px 14px;border-right:1px solid var(--ln)}
+.m-l h3{font-size:15px;margin:10px 0}
+.tiles{display:flex;gap:8px}
+.tile{width:56px;height:72px;border:1px solid var(--ln);background:#fff;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px}
+.tile img{width:32px;height:32px}
+.tile.on{border:2px solid var(--o);color:var(--o)}
+.ai{font-size:12px}
+.gen{width:100%;border:2px solid var(--o);color:var(--o);background:#fff;font-weight:700;padding:9px;margin:6px 0 12px}
+.mrow{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.bw .bwg{font-size:11px;font-weight:700;letter-spacing:.06em;color:#5c5c5c;margin:12px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}
+.bw .bwg:first-child{margin-top:4px}
+.bw .dim:focus{outline:0;border:2px solid #c14c00;box-shadow:0 0 0 3px rgba(193,76,0,.3)}
+.bwh{margin:0 0 4px 0;font-size:11px;line-height:1.4;color:#3a3a3a}
+.bwlk{display:inline-block;margin:0 0 6px 0;font-size:11px;color:var(--blue,#1f6d96)}
+.shape-svg.mini{max-width:300px}
+.shp-fig{margin:8px 0;max-width:300px}
+#htm-fig svg,#hm-fig svg{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 10px}
+.m .m .mbox.bat{display:flex;flex-direction:column}
+.m .mbox.bat .m-r{order:-1;position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--ln);padding:6px 10px 2px}
+.m .mbox.bat .tools,.m .mbox.bat .note-chip{display:none}
+.m .mbox.bat .draw{min-height:0}
+.tools{flex-wrap:wrap}
+#sec-corners .step{display:flex;width:100%;box-sizing:border-box}
+#sec-corners .step button{flex:1 1 0;width:auto;min-width:0}
+#sec-corners .step input{flex:0 1 40px;width:40px;min-width:0}
+.sec-h a.how{color:#000}
+.bsl{display:block;font-size:12px;margin:6px 0 2px}
+.dim,.bsh,.srch input,.fl input,.fl select,.step input,.em input,.selb select{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000;color-scheme:light}
+.dim::placeholder,.srch input::placeholder{color:#757575}
+.cards .card .step{display:flex;width:100%;max-width:100%;box-sizing:border-box;margin-top:10px}
+.cards .card .step button{flex:1 1 0;width:auto;min-width:0;padding:0}
+.cards .card .step input{flex:0 1 36px;width:36px;min-width:0;padding:0}
+.m .cmp{display:inline-block;font-size:16px;font-weight:400;color:#000;text-decoration:none;padding-bottom:8px;border-bottom:3px solid #000}
+.m .card.how{background:#fff;padding:16px 16px 20px}
+.m .card.how>b{display:block;font-size:18px;font-weight:400;color:#000;margin:0 0 8px}
+.m .how .acc button{padding:18px 16px;margin-top:8px;border:1px solid #ccc;border-radius:3px;color:#222}
+.m .how .acc button b{font-size:18px;font-weight:700;color:#222}
+.m .how .acc button small{font-size:16px;color:#757575;margin-top:6px}
+.m .how .acc button i{display:flex;font-size:0;color:#222}
+.m .how .acc button:hover b,.how .acc button:focus-visible b{text-decoration:underline}
+.m .how .acc button:focus-visible{outline:2px solid #000;outline-offset:0;border-radius:8px}
+.m .how .acc button.open{margin-bottom:0}
+.m .how .acc-b{border:1px solid #ccc;border-top:0;padding:16px;font-size:16px;line-height:1.6;color:#000}
+.m .how .acc-b p{margin:0 0 16px}.how .acc-b p:last-child{margin-bottom:0}
+.m .roomvo{margin-top:16px;border:2px solid var(--o);background:#fff;color:var(--o);font-weight:400;font-size:16px;line-height:1.2;padding:12px 24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.m .roomvo svg{flex:0 0 auto}
+.m .roomvo:hover,.m .roomvo:focus-visible{background:#000;border-color:#000;color:#fff}
+.m .roomvo:hover svg,.m .roomvo:focus-visible svg{color:var(--o)}
+.locbox{display:block;width:fit-content;max-width:100%}
+.locbox+a.lnk{display:block;margin-top:2px}
+/* measurements column: same max height for every shape, scrolls inside */
+.mbox .m-l{height:520px;max-height:520px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#888 #f1f1f1}
+.mbox .m-l::-webkit-scrollbar{width:10px}.mbox .m-l::-webkit-scrollbar-thumb{background:#888;border-radius:6px}.mbox .m-l::-webkit-scrollbar-track{background:#f1f1f1}
+.m .mbox .m-l{height:auto;max-height:none;overflow:visible}
+.ml{width:100px;font-size:12px}.ml b{margin-right:4px}
+.ml label{display:inline}
+.dim{width:56px;height:34px;border:1px solid #999;text-align:center;font:inherit;display:block;margin-top:2px;background:#fff;color:#000}
+.ml span{display:block;font-size:11px}
+.m-r{padding:10px;position:relative;min-width:0}
+.tools{display:flex;gap:8px;justify-content:flex-start}
+.tb{border:2px solid #222;background:#fff;font-weight:700;padding:6px 14px}
+.tb:disabled{border-color:#ddd;color:#bbb;cursor:default}
+.draw{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.shape-svg{width:100%;max-width:520px;height:auto}
+.note-chip{display:flex;gap:8px;align-items:center;background:var(--info);border:1px solid #9bd;font-size:12px;padding:6px 10px;margin-top:8px}
+.note-chip button{margin-left:auto;border:0;background:none;font-size:18px}
+.banner{display:flex;gap:10px;background:var(--info);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:13px}
+.oc{margin-top:16px}.oc-t{font-size:13px;margin-bottom:6px}
+.oc-row{display:flex;gap:12px;flex-wrap:wrap}
+.oc-card{width:210px;height:58px;border:2px solid #ccc;background:#fff;text-align:left;padding:0 12px;font-size:12px}
+.oc-card.on{border-color:#00ae4d}
+.oc i{display:block;margin:4px 0 0 60px}
+.csec p{margin:4px 0 12px}
+.ctl{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cl{display:flex;flex-direction:column;gap:10px;min-width:220px}
+.srch{display:flex;align-items:center;border:1px solid #000;border-radius:4px;width:230px;height:44px;background:#fff}
+.srch:focus-within{box-shadow:0 0 0 1px #000}
+.srch input{flex:1;border:0;background:none;padding:0 12px;font:inherit;font-size:16px;color:#333;min-width:0;height:100%;border-radius:4px}
+.srch input::placeholder{color:#8b8d9a;opacity:1}
+.srch input:focus-visible{outline:none}
+.srch .si,.srch-x{display:flex;align-items:center;justify-content:center;width:40px;height:100%;padding:0;border:0;background:none;color:#000;flex:0 0 auto}
+.srch-x{cursor:pointer}
+/* product page color section: sticky sidebar + grid */
+.cside{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
+.cside-l{position:sticky;top:48px;max-height:calc(100vh - 60px);overflow:auto;padding:4px}
+.selcard{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);padding:16px;margin-bottom:12px}
+.selcard-t{text-align:center;font-size:16px;margin:8px 0 16px;color:#000}
+.selcard-i{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.selcard .primary{border-bottom:0;border-radius:3px;font-size:18px;padding:14px 18px;margin-top:16px}
+.selcard .roomvo{width:100%;margin-top:14px}
+.facc{margin-bottom:8px}
+.facc-h{width:100%;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #ccc;border-radius:3px;padding:20px 16px;font-size:18px;color:#222;text-align:left}
+.facc-h svg{flex:0 0 auto;transition:transform .15s}
+.facc-h.open svg{transform:rotate(180deg)}
+.facc-h:focus-visible{outline:2px solid #000;outline-offset:0;border-radius:8px}
+.facc-b{background:#fff;border:1px solid #ccc;border-top:0;padding:16px 16px 8px}
+.fcb{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:16px;color:#000;cursor:pointer;position:relative}
+.fcb input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
+.fbox{flex:0 0 20px;height:20px;border:2px solid #999;border-radius:2px;background:#fff}
+.fcb input:checked+.fbox{background:var(--o);border-color:var(--o)}
+.fcb input:checked+.fbox::after{content:"\2713";color:#fff;font-size:14px;display:block;text-align:center;line-height:16px}
+.fcb input:focus-visible+.fbox{outline:2px solid #1a73e8;outline-offset:2px}
+.cr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.selb{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:#fff;padding:0 10px;height:40px;font-size:12px;width:230px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.selb select{flex:1;border:0;background:none;font:inherit;font-weight:700;height:100%;min-width:0}
+.sortb{width:240px;align-self:flex-start}
+.fam select{font-weight:400;font-size:14px}
+.sf-btn{display:none;border:2px solid #222;background:#fff;font-weight:700;padding:8px 16px;margin:8px 0}
+.swgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.sw{border:1px solid #ddd;background:#fff;display:flex;flex-direction:column}
+.sw.sel{border:2px solid var(--o)}
+.sw-pick{border:0;background:none;padding:0;text-align:left;flex:1}
+.sw-img{display:block;position:relative;aspect-ratio:1;overflow:hidden}
+.sw-img img{width:100%;height:100%;object-fit:cover;display:block}
+.chk{position:absolute;left:0;top:0;background:#00ae4d;color:#fff;width:26px;height:26px;text-align:center;line-height:26px}
+.sw-b{display:block;padding:8px;font-size:12px}
+.sw-b small{display:block;font-size:11px}.sw-b b{display:block;font-size:12px}
+.sw-b s{font-size:10px;display:block}
+.sp{display:flex;align-items:flex-end;gap:2px}
+.sp b{font-size:15px;display:inline}.sp small{display:inline;font-size:10px}
+.sb img{width:22px;height:22px;display:block;object-fit:cover;margin-right:4px}
+.sw-qv{border:0;border-top:3px solid #efefef;background:#fff;color:var(--blue);padding:12px;font-size:12px}
+.more{text-align:center;border-top:1px solid #333;margin-top:16px;padding:0}
+.more button{background:#fff;border:2px solid #333;font-weight:700;padding:6px 16px;margin-top:-17px}
+.empty{padding:20px 0}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card2,.cards .card{background:#fff;border:1px solid var(--ln);padding:12px;margin:0;display:flex;flex-direction:column;align-items:center;font-size:11px;border-radius:0}
+.cards.edge .card{width:80px;height:108px;justify-content:space-between}
+.cards.edge .card img{width:60px;height:40px;object-fit:contain}
+.cards.edge .card.on{border:2px solid var(--o);color:var(--o)}
+.cards.cut .card{width:126px;min-height:160px;text-align:center}
+.cards.cut .card img{max-width:90px;max-height:60px;height:auto}
+.card.static .cs{font-size:11px}
+.sinkq{margin-top:8px;font-size:13px}
+.disc{font-size:12px;border-top:1px solid #aaa;padding:14px 0;color:#444}
+/* panel */
+.hero{width:100%;height:auto;display:block;margin-bottom:6px}
+.pn{font-size:15px;margin-bottom:8px}
+.pp{display:flex;gap:8px;align-items:flex-start}
+.pp .big{font-size:36px;font-weight:600;line-height:1}
+.pp .pw{display:flex;flex-direction:column;font-size:11px}
+.pp .sb img{width:30px;height:30px}
+.incl{font-size:12px;margin:12px 0}
+.fin{display:flex;gap:8px;font-size:12px;margin-bottom:10px;align-items:center}
+.fin img{width:24px}
+.prs{margin-top:14px;font-size:12px}
+.pr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:12px}
+.prs .pr{border-top:0;padding:10px 0}
+.prs .pr b{text-align:right}
+/* pip */
+.pip-top{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.tag{background:#cdeee9;font-size:11px;padding:2px 6px;display:inline-block}
+.pip-gal h1{font-size:22px;margin:2px 0}
+.rate{font-size:12px;margin-bottom:10px}
+.stars{color:#f96302;letter-spacing:1px}.stars .half{opacity:.5}
+.gal{display:flex;gap:12px}
+.gal-th{display:flex;flex-direction:column;gap:8px}
+.gal-th button{width:60px;height:60px;border:1px solid #ddd;padding:0;background:#fff;overflow:hidden}
+.gal-th button.on{border:2px solid var(--o)}
+.gal-th img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-main{border:0;background:none;padding:0;position:relative;flex:0 1 420px}
+.gal-main img{width:100%;aspect-ratio:369/600;object-fit:cover;display:block}
+.gal-main span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:11px;background:rgba(255,255,255,.8)}
+.roomvo{margin-top:16px;border:2px solid var(--o);background:#fff;color:var(--o);font-weight:400;font-size:16px;line-height:1.2;padding:12px 24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.roomvo svg{flex:0 0 auto}
+.roomvo:hover,.roomvo:focus-visible{background:#000;border-color:#000;color:#fff}
+.roomvo:hover svg,.roomvo:focus-visible svg{color:var(--o)}
+#sec-sinks .q2,#sec-plumb .q2,#sec-removal .q2{font-size:16px;margin:18px 0 8px;color:#333;line-height:1.5}
+#sec-sinks .q2.mt,#sec-plumb .q2.mt{margin-top:26px}
+#sec-removal .q2.first{margin-top:12px}
+#sec-removal .q2.lg{font-size:20px;margin-top:26px}
+#sec-sinks .rad,#sec-plumb .rad,#sec-removal .rad{padding:8px 0}
+.sk-h{font-size:24px;font-weight:400;margin:30px 0 18px;color:#333}
+.sk-h.sm{font-size:20px;margin:22px 0 4px}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin:16px 0 8px;align-items:start}
+.skc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;background:#fff;border:1px solid #ccc;padding:14px 12px 14px;font-size:12px;color:#222}
+.skc.on{border:3px solid var(--o);padding:12px 10px 12px}
+.skc-i{display:block;height:64px;width:100%;margin-bottom:8px}.skc-i svg{width:100%;height:100%;display:block}
+.skc b{font-size:13px;font-weight:700}
+.skn{font-size:13px;min-height:36px;line-height:1.4}
+.skd{display:flex;gap:6px;align-items:center;margin:6px 0 10px}.skd u{font-size:12px}
+.skc small{font-size:11px;margin-bottom:6px}
+.skp{font-size:26px;font-weight:700;line-height:1}.skp sup{font-size:12px;vertical-align:top;margin:0 1px}
+.skc em{font-size:11px;font-style:italic}
+.skc-w .step{display:flex;width:100%;margin-top:10px;border-radius:8px;border:1px solid #888;box-sizing:border-box}
+.skc-w .step button{flex:1 1 0;width:auto;min-width:0}
+.skc-w .step input{flex:0 1 44px;width:44px;min-width:0}
+.skpg{display:flex;justify-content:flex-end;align-items:center;gap:14px;font-size:18px;margin:10px 0 16px}
+.skpg button{border:0;background:none;padding:4px;color:#000;display:flex}.skpg button:disabled{color:#bbb;cursor:default}
+.rmsel{display:block;width:100%;max-width:350px;height:44px;border:1px solid #ccc;border-bottom:3px solid #ccc;border-radius:2px;padding:0 36px 0 12px;font:inherit;font-size:15px;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l8 8 8-8'/%3E%3C/svg%3E") no-repeat right 8px center/22px!important;color:#000!important}
+.rml{display:block;color:#757575;margin:10px 0 6px;font-size:14px}
+.rmr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rmin{width:150px;height:42px;border:1px solid #ccc;padding:0 12px;font:inherit;font-size:16px;background:#fff!important;color:#000!important}
+.m .skg{grid-template-columns:1fr 1fr}
+#sec-sinks .rl b,#sec-plumb .rl b,#sec-removal .rl b{font-size:16px;font-weight:600;color:#000}
+#sec-sinks .rl i,#sec-plumb .rl i,#sec-removal .rl i{font-size:16px;margin-top:2px}
+#sec-sinks .det,#sec-plumb .det,#sec-removal .det{font-size:16px}
+#sec-sinks .ico-i,#sec-plumb .ico-i,#sec-removal .ico-i{width:20px;height:20px;font-size:12px}
+#sec-sinks .rad,#sec-plumb .rad,#sec-removal .rad{gap:12px}
+#sec-sinks .skc .ico-i{width:16px;height:16px;font-size:10px}
+
+.cnew{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start;margin-top:16px}
+.cnew .cn-l{display:flex;flex-direction:column;gap:20px}
+.cnew .srch{width:100%;height:44px}
+.cnew .selb{box-shadow:none}
+.cnew .fam{width:100%;height:60px;border:1px solid #ccc;border-radius:3px;padding:0 12px;font-size:16px}
+.cnew .fam select{font-weight:400;font-size:16px;color:#222}
+.cnew .cn-t{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.cnew .sel-line{font-size:18px;color:#222;padding-top:10px}
+.cnew .sortb{width:225px;height:44px;border:1px solid #ccc;border-bottom:3px solid #ddd;border-radius:3px;font-size:16px;padding:0 12px;gap:6px}
+.cnew .sortb span{color:#222;white-space:nowrap}
+.cnew .selb select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l8 8 8-8'/%3E%3C/svg%3E") no-repeat right center/22px!important;font-size:16px;padding-right:28px;cursor:pointer}
+.cnew .swgrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px;margin-top:0}
+.cnew .sw{border:3px solid #eee;background:#fff}
+.cnew .sw.sel{border:3px solid var(--o)}
+.cnew .sw-b{padding:8px 10px 10px;font-size:14px}
+.cnew .sw-b small{font-size:14px;color:#333;margin-bottom:2px}
+.cnew .sw-b b{font-size:14px;font-weight:600;color:#222;margin-bottom:14px}
+.cnew .sw-b s{font-size:12px;color:#444;margin-left:34px}
+.cnew .sp{gap:6px;align-items:center}
+.cnew .sp b{font-size:24px;font-weight:600;margin:0;display:inline}
+.cnew .sp small{font-size:13px;color:#333;margin:0;display:inline}
+.cnew .sp .sb img{width:30px;height:auto}
+.cnew .sv{margin-left:36px;font-size:12px;color:#2f9e44}
+.cnew .sw-qv{border-top:3px solid #eee;font-size:14px;padding:14px 12px;color:var(--blue)}
+.m .cnew,.cnew.mob{display:block}
+
+.pbox .big{font-size:34px;font-weight:700;line-height:1}
+.pbox .big small{font-size:12px;font-weight:400}
+.pbox .fin{margin:10px 0 0}
+.cmp{display:inline-block;font-size:16px;font-weight:400;color:#000;text-decoration:none;padding-bottom:8px;border-bottom:3px solid #000}
+.cmp:hover,.cmp:focus-visible{border-bottom-color:var(--o)}
+.how{display:block}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--ln);padding:10px 14px;text-align:left;margin-top:8px}
+.acc button small{display:block;color:var(--tx2)}
+.acc button i{font-style:normal;font-size:20px}.acc button.open i{transform:rotate(180deg)}
+.acc-b{border:1px solid var(--ln);border-top:0;padding:10px 14px;background:#fff}
+.acc.big button{font-weight:700;font-size:16px;padding:16px 10px;margin-top:6px}
+.or{color:var(--o)}
+.card.how{background:#fff;padding:16px 16px 20px}
+.card.how>b{display:block;font-size:18px;font-weight:400;color:#000;margin:0 0 8px}
+.how .acc button{padding:18px 16px;margin-top:8px;border:1px solid #ccc;border-radius:3px;color:#222}
+.how .acc button b{font-size:18px;font-weight:700;color:#222}
+.how .acc button small{font-size:16px;color:#757575;margin-top:6px}
+.how .acc button i{display:flex;font-size:0;color:#222}
+.how .acc button:hover b,.how .acc button:focus-visible b{text-decoration:underline}
+.how .acc button:focus-visible{outline:2px solid #000;outline-offset:0;border-radius:8px}
+.how .acc button.open{margin-bottom:0}
+.how .acc-b{border:1px solid #ccc;border-top:0;padding:16px;font-size:16px;line-height:1.6;color:#000}
+.how .acc-b p{margin:0 0 16px}.how .acc-b p:last-child{margin-bottom:0}
+.colors{margin-top:12px}
+.rel{margin:30px 0 8px;font-size:24px}
+.chips span{display:inline-block;border:1px solid var(--ln);border-radius:20px;padding:2px 12px;margin:0 6px 6px 0;font-size:12px;background:#fff}
+/* footer */
+.ftr{background:#fff;margin-top:20px}
+.ftr-t{background:#f0f0f0;display:flex;justify-content:space-between;padding:12px 40px;font-size:12px}
+.ftr-g{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:20px;padding:20px 40px;max-width:1280px;margin:0 auto;font-size:12px}
+.ftr-g h4{font-weight:400;font-size:14px;margin:0 0 8px}
+.ftr-g a{display:block;color:#222;margin:4px 0}
+.ftr-fin{background:#f3f3f3;padding:12px}
+.em{display:flex}.em input{flex:1;border:1px solid #aaa;padding:8px;font:inherit;min-width:0}.em button{background:var(--o);color:#fff;border:0;font-weight:700;padding:0 16px}
+.ftr-c{text-align:center;font-size:11px;padding:10px 20px 30px}
+/* cart */
+.cart-h{background:#fff;border-bottom:3px solid var(--o);display:flex;align-items:center;gap:16px;padding:10px 40px;position:relative}
+.cart-h img{width:54px}.cart-h small{display:block;font-size:12px;font-weight:700}.cart-h b{font-size:13px}
+.wel{margin-left:auto;font-weight:700;font-size:13px;display:flex;gap:4px;align-items:center;color:#222}
+.cart-g{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.cart-main{background:#fff;padding:12px 24px 24px}
+.paybar{background:#ececec;display:flex;gap:16px;align-items:center;padding:12px 16px;font-size:13px;margin:0 -24px 20px;margin-top:-12px}
+.paybar>img{width:44px}.paybar p{margin:2px 0}.pb-r{margin-left:auto;text-align:center;border-left:1px solid #bbb;padding-left:16px}
+.cart h1{font-size:22px}
+.ed{font-size:18px;display:flex;align-items:center;gap:8px}
+.prt{border:0;background:none;font-size:14px;font-weight:400}
+.pip-side .card>ul{padding-left:20px}
+.prt{display:inline-flex;align-items:center;gap:8px;font-size:16px}.prt-i{flex:0 0 auto}
+.ct-h{display:flex;justify-content:space-between;font-weight:700;border-bottom:1px solid #999;padding:14px 0 8px;font-size:12px;margin-top:12px}
+.ct-i{display:flex;gap:14px;padding:12px 0 8px}
+.ct-i img{width:54px;height:54px;object-fit:cover}
+.ct-d{flex:1;font-size:12px}.ct-d p{margin:4px 0 14px}
+.ct-p{text-align:right;font-size:12px}.ct-p s{display:block}
+.rm{text-align:right;font-size:12px;border-bottom:1px solid #999;padding-bottom:10px}
+.wn{font-size:22px;font-weight:400;margin-top:26px}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:12px;position:relative}
+.steps li{position:relative;padding-top:42px}
+.steps li i{position:absolute;top:0;left:0;width:32px;height:32px;border:2px solid #ccc;border-radius:50%;text-align:center;line-height:28px;font-style:normal;font-weight:700;color:#999;background:#fff;z-index:1}
+.steps li::before{content:"";position:absolute;top:16px;left:32px;right:-6px;border-top:1px dashed #ccc}
+.steps li:last-child::before{display:none}
+.steps li.done i,.steps li.cur i{background:var(--o);border-color:var(--o);color:#fff}
+.steps li.done::before{border-top:2px solid var(--o)}
+.steps b{display:block;margin-bottom:4px}
+.cart-side .card{padding:16px}
+.cart-side .pr{font-size:12px}
+.cart-side .pr.g{color:var(--g)}
+.pr.tot{border-top:1px solid #999;margin-top:6px;padding-top:12px;font-size:14px}
+.pr.tot .big{font-size:22px}
+.ap{display:flex;gap:10px;align-items:center;font-size:12px}.ap img{width:50px}
+/* email */
+.mail-bg{background:#dedede;padding:16px 12px 40px;min-height:100vh}
+.mail-top{text-align:center;font-size:11px;margin:0 0 6px}
+.mail{background:#fff;max-width:600px;margin:0 auto;padding:12px 16px;font-size:12px}
+.mail-h{display:flex;align-items:center;gap:8px}.mlogo{width:44px}.mail-h .app{margin-left:auto;font-weight:700;font-size:11px}
+.mail-rule{border-top:3px solid #f45e43;margin:10px 0}
+.mail-hero{background:linear-gradient(90deg,#1c1c1c 0,#2a2a2a 55%,#7a4a38 100%);color:#fff;padding:20px 16px;min-height:120px;margin-bottom:12px}
+.mail-hero h2{font-size:20px;color:#fff;margin:0 0 14px;letter-spacing:.2px}
+.mail-hero .primary{width:auto;font-size:13px;padding:8px 14px;border-bottom-width:0}
+.mail-it{display:grid;grid-template-columns:50px 1fr 200px;gap:12px;border-top:1px solid #ccc;padding-top:10px}
+.mail-it img{width:50px;height:50px;object-fit:cover}.mail-it p{margin:2px 0}
+.mail-t .pr{padding:1px 0}.g{color:var(--g)}
+.mail-tot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ccc;margin-top:10px;padding-top:10px}
+.mail-tot .big{font-size:20px;font-weight:700}
+.mail-c{text-align:center;padding:24px 20px 6px}.mail-c h3{font-size:16px}.mail-c p{color:#555}
+.mail-2{display:flex;gap:30px;justify-content:center}.mail-2>div{flex:1}
+.mail-2 a,.mail-c .ghostb{color:var(--o);font-weight:700}
+.mail-s{padding:20px 0 10px}.mail-s small{display:block;margin-top:14px;color:#555}
+.mail-f{border-top:1px solid #ccc;padding-top:10px}.mail-f h3{font-weight:400;font-size:18px}.mail-fi{display:flex;gap:14px;align-items:center}.mail-fi img{width:90px}
+.legal{font-family:Georgia,serif;font-size:10px;color:#444}
+.mail-d{text-align:center;color:#666;font-size:11px;margin-top:20px}
+/* modals */
+#modal .mo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.mo-b{background:#fff;padding:24px;max-width:560px;width:100%;position:relative;max-height:90%;overflow:auto;border-radius:2px}
+.mo.qv .mo-b,.mo.gallery .mo-b{max-width:760px}
+.mo.drawer{justify-content:flex-end;padding:0}
+.mo.drawer .mo-b{height:100%;max-height:100%;max-width:420px;border-radius:0}
+.mo.sheet{align-items:flex-end;padding:0}.mo.sheet .mo-b{border-radius:12px 12px 0 0}
+.x{position:absolute;right:10px;top:6px;border:0;background:none;font-size:28px;color:var(--o);z-index:1}
+#modal .mo.qv .mo-b{max-width:1040px;padding:28px 32px 24px;border-radius:0}
+.qv2{position:relative;color:#222}
+.qv2 .qx{position:absolute;right:-8px;top:-6px;border:0;background:none;padding:6px;cursor:pointer;line-height:0}
+.qv-t{font-size:36px;line-height:1.1;font-weight:700;margin:0;padding-right:48px}.qv-s{font-size:20px;margin:6px 0 0}
+.qv2-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;margin-top:36px;align-items:start}
+.qv-at{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px}.qv-at h3{font-size:21px;font-weight:700;margin:0 0 18px}.qv-at p{font-size:21px;margin:0}
+.qv-pr{margin-top:44px;position:relative;padding-left:80px}
+.qv-sb{position:absolute;left:-2px;top:0;display:block;width:60px;transform:rotate(-4deg);font-family:Arial,sans-serif;line-height:1;text-align:center}
+.qv-sb i{display:block;background:#f9b014;color:#000;font-style:normal;font-weight:800;font-size:10px;padding:3px 2px}.qv-sb b{display:block;background:#e03a22;color:#fff;font-size:15px;padding:4px 2px}
+.qv-was{display:block;font-size:15px;color:#333}
+.qv-now{font-size:84px;line-height:1;font-weight:700;letter-spacing:-3px;margin-top:2px}.qv-now sup{font-size:40px;vertical-align:top;position:relative;top:6px;letter-spacing:0}.qv-now sup:first-child{margin-right:2px}.qv-now sup:last-of-type{top:2px}
+.qv-now span{font-size:24px;font-weight:400;letter-spacing:0;margin-left:2px}
+.qv-sv{color:#4c9a4a;font-size:15px;margin-top:4px}
+.qv-bt{display:flex;gap:10px;margin-top:22px;max-width:440px}.qv-bt button{flex:1;margin:0}
+.qv-im{overflow:hidden;background:#eee;aspect-ratio:1.14}.qv-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.qv-pg{display:flex;justify-content:flex-end;align-items:center;gap:22px;margin-top:28px;font-size:24px}.qv-pg button{border:0;background:none;padding:4px;line-height:0;cursor:pointer}
+.nomob .qv-t{font-size:26px}.nomob .qv-s{font-size:16px}.nomob .qv2-g{grid-template-columns:1fr;gap:20px;margin-top:20px}.nomob .qv-at h3,.nomob .qv-at p{font-size:16px}.nomob .qv-at h3{margin-bottom:8px}.nomob .qv-pr{margin-top:24px;padding-left:70px}.nomob .qv-now{font-size:60px}.nomob .qv-now sup{font-size:28px}.nomob .qv-bt{flex-direction:column}.nomob .qv-pg{margin-top:12px}
+@media(max-width:700px){.qv2-g{grid-template-columns:1fr;gap:20px}.qv-t{font-size:26px}.qv-at h3,.qv-at p{font-size:16px}.qv-now{font-size:60px}}
+.qv-now{white-space:nowrap}.nomob .qv-now span{font-size:18px}.nomob .qv-bt{display:flex!important;flex-direction:column!important}
+.nomob .qv-pr{padding-left:0;padding-top:34px}.nomob .qv-sb{top:0}.nomob .qv-was{display:inline-block;margin-left:72px;margin-top:-26px}
+.nomob .qv-bt button,.qv2,.qv2-g>div{min-width:0}
+.qv-at h3{border:0!important;padding:0!important;font-weight:700!important;font-size:21px}.qv-t,.qv-s{border:0}
+.qv-t{font-size:30px}.qv-s{font-size:17px}.qv-at h3{font-size:18px!important;margin-bottom:12px}.qv-at p{font-size:18px}.qv-at{gap:26px 24px}
+.qv-pr{margin-top:34px;padding-left:64px}.qv-sb{width:48px}.qv-sb i{font-size:8px}.qv-sb b{font-size:12px}
+.qv-was{font-size:13px}.qv-now{font-size:46px;letter-spacing:-1.5px}.qv-now sup{font-size:22px;top:3px}.qv-now sup:last-of-type{top:1px}.qv-now span{font-size:16px}.qv-sv{font-size:13px}
+@media(max-width:700px){.qv-t{font-size:24px}.qv-now{font-size:40px}}
+
+.qv-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.qv-i{width:100%;aspect-ratio:1;object-fit:cover}
+.qv ul{padding-left:18px;font-size:13px}.qv-p{font-size:16px;margin:8px 0}
+.ghostb{margin-top:8px;width:100%}
+.mo-b .ghostb{margin-top:8px}
+.fl{display:block;font-size:13px;font-weight:700;margin:10px 0}.fl input,.fl select{display:block;width:100%;border:1px solid #999;padding:9px;font:inherit;margin-top:4px;background:#fff}
+.loading{text-align:center;padding:30px}
+.spin{width:38px;height:38px;border:4px solid #eee;border-top-color:var(--o);border-radius:50%;margin:0 auto 12px;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.exs{display:flex;gap:10px}.exs button{border:1px solid #ddd;padding:0;width:96px;height:72px;background:#fff;overflow:hidden}.exs img{width:100%;height:100%;object-fit:cover}
+.filebtn{cursor:pointer;display:block;text-align:center}
+.genprev{width:100%;max-height:260px;object-fit:cover}.genprev.sm{max-height:140px}
+.gbtns{display:flex;gap:10px;margin-top:10px}
+.gres{display:flex;gap:30px;margin:14px 0}.gres span{font-weight:700;margin-right:8px}.gres b{font-size:24px}
+.htm-t{display:flex;gap:8px;margin:8px 0}.htm-t button{border:1px solid var(--ln);background:#fff;padding:6px 10px}.htm-t button.on{border-color:var(--o);color:var(--o)}
+.credit{display:flex;gap:14px}.credit img{width:90px;height:60px;object-fit:cover}
+.galbig{width:100%;display:block}
+.print .logo{width:50px}
+.print .tot{font-weight:700}
+#printdoc{display:none;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:11pt}
+#printdoc.show{display:block;position:fixed;inset:0;z-index:200;background:#5f5f5f;overflow:auto;padding:60px 12px 24px}
+#printdoc .ptb{position:fixed;top:0;left:0;right:0;height:48px;background:#1d1c1a;display:flex;gap:10px;align-items:center;padding:0 16px;z-index:2;color:#fff;font-size:13px}
+#printdoc .ptb b{margin-right:auto}
+#printdoc .ptb button{background:#f96302;color:#fff;border:0;font-weight:700;padding:8px 16px;font-size:13px;cursor:pointer}
+#printdoc .ptb button.g{background:#fff;color:#222}
+#printdoc .ppage{position:relative;background:#fff;max-width:816px;margin:0 auto 16px;padding:40px 40px 84px;min-height:1000px;box-sizing:border-box}
+#printdoc h2{font-size:12pt;letter-spacing:.3px;margin:0 0 8px;font-weight:700;color:#000}
+#printdoc .pst{width:100%;border-collapse:collapse;margin-bottom:26px;font-size:10.5pt}
+#printdoc .pst th{background:#d9d9d9;text-align:left;font-weight:700;padding:7px 8px;border:1px solid #bdbdbd;color:#000}
+#printdoc .pst td{padding:9px 8px;border:1px solid #d9d9d9;vertical-align:middle;color:#000}
+#printdoc .pst td.ptd{text-align:right} #printdoc .pst td.ptd s{color:#777} #printdoc .pst td.ptd .pg{color:#2e7d32}
+#printdoc .pdm th,#printdoc .pdm td{text-align:center} #printdoc .pdm th:first-child,#printdoc .pdm td:first-child{text-align:left}
+#printdoc .pdw{display:flex;gap:0}
+#printdoc .pdt{width:50%;border-collapse:collapse;font-size:10.5pt;align-self:flex-start}
+#printdoc .pdt td{padding:7px 8px;border:1px solid #e3e3e3;color:#000}
+#printdoc .pdt td:first-child{font-weight:700;width:55%}
+#printdoc .pbox{border:1px solid #444;padding:6px}
+#printdoc .psh{break-inside:avoid}
+#printdoc .pfoot{position:absolute;left:40px;right:40px;bottom:30px;display:flex;justify-content:space-between;font-size:9pt;line-height:1.4}
+#printdoc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:letter;margin:.5in}
+@media print{
+  html,body{background:#fff!important;height:auto!important}
+  body>*:not(#printdoc){display:none!important}
+  #printdoc,#printdoc.show{display:block!important;position:static!important;background:#fff!important;overflow:visible!important;padding:0!important;font-size:11pt}
+  #printdoc .ptb{display:none!important}
+  #printdoc .ppage{height:9.9in;min-height:0;max-width:none;margin:0;padding:0;page-break-after:always;break-after:page;overflow:hidden}
+  #printdoc .ppage:last-child{page-break-after:auto;break-after:auto}
+  #printdoc .pfoot{left:0;right:0;bottom:0}
+}
+#toast{z-index:300}
+
+/* matched to the production print: flat gray outlines, light header, striped details */
+#printdoc .pst{border:2px solid #8a8a8a}
+#printdoc .pst th{background:none;font-weight:400;border:0;border-bottom:2px solid #8a8a8a;padding:12px 14px}
+#printdoc .pst td{border:0;padding:16px 14px}
+#printdoc .pst th:last-child,#printdoc .pst td:last-child{text-align:right}
+#printdoc .pdm th{background:#808080;color:#fff;font-weight:400;border-bottom:2px solid #6e6e6e;text-align:left}
+#printdoc .pdm td{text-align:left}
+#printdoc .pdm th:last-child,#printdoc .pdm td:last-child{text-align:left}
+#printdoc .pdw{border:2px solid #8a8a8a;padding:14px 14px;gap:26px}
+#printdoc .pdt{width:calc(50% - 13px)}
+#printdoc .pdt td{border:0;padding:10px 14px;background:none}
+#printdoc .pdt tr.sh td{background:#efefef}
+#printdoc .pdt td:first-child{font-weight:400;width:auto}
+#printdoc .pdt td:last-child{font-weight:700;text-align:right}
+#printdoc .pdm{table-layout:fixed}#printdoc .pdm th:first-child{width:22%}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:10px 16px;border-radius:4px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;font-size:13px}
+#toast.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+#toast a{color:#ffb27a}
+body.phone #toast{position:fixed}
+/* ---- mobile layout (container-driven) ---- */
+.m .hdr-row{padding:8px 12px;gap:10px;flex-wrap:wrap}
+.m .loc,.m .hicons span:not(.cartl),.m .depts{display:none}
+.m .hicons{gap:0}
+.m .hsearch{order:3;flex-basis:100%;max-width:none}
+.m main{padding:8px 10px 90px}
+.m h1{font-size:24px}.m h2,.m .csec h2{font-size:24px}
+.m .conf-g,.m .pip-top,.m .cart-g{grid-template-columns:1fr}
+.m .conf-side{display:none}
+.m .mbox{grid-template-columns:1fr}
+.m .m-l{border-right:0;border-bottom:1px solid var(--ln)}
+.m .tools .tb{padding:6px 8px;font-size:12px}
+.m .csec{padding:16px 12px}
+.m .swgrid{grid-template-columns:1fr 1fr}
+.m .ctl{flex-direction:column}
+.m .sortb,.m .fam{display:none}
+.m .sf-btn{display:block}
+.m .cl{min-width:0}
+.m .srch{width:100%}
+.m .mbar{display:flex}
+.mbar{display:none;position:sticky;bottom:0;background:#fafafa;border-top:1px solid #ddd;padding:8px 12px;gap:8px;align-items:center;z-index:30;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.mb-r{flex:1;min-width:0}.mb-p{font-size:20px;display:block}.mb-r small{font-size:11px;display:block}
+.mbar .primary{width:auto;font-size:14px;padding:10px 12px;margin:0;flex:0 0 auto}
+.mbar .ghostb{margin:0;width:auto;border:0;color:var(--o);padding:8px}
+.m .ftr-g{grid-template-columns:1fr;padding:16px}
+.m .ftr-t{padding:10px 16px;flex-direction:column;gap:4px}
+.m .steps{grid-template-columns:1fr}
+.m .steps li{padding:0 0 12px 44px}.m .steps li::before{display:none}
+.m .cart-h{padding:10px 14px}
+.m .cart-main{padding:12px}
+.m .paybar{margin:-12px -12px 14px;flex-wrap:wrap}
+.m .mail-it{grid-template-columns:50px 1fr}.m .mail-t{grid-column:1/-1}
+.m .cards.cut .card{width:calc(50% - 6px)}
+.m .gal{flex-direction:column-reverse}.m .gal-th{flex-direction:row}
+.m .qv-g{grid-template-columns:1fr}
+.mail .ghostb{width:auto}
+.m .cside{grid-template-columns:1fr}
+.m .cside-l{position:static;max-height:none;overflow:visible}
+.m .selcard{display:none}
+.m .cside .sortb{display:flex;width:100%}
+</style>
+<div class="pbar"><b>Custom Countertops &middot; dotcom prototype (desktop) &middot; batwing variant</b><label>Screen <select id="jump" aria-label="Jump to screen"></select></label><button id="bwdemo">Load batwing example</button><button id="reset">Reset prototype</button></div>
+<div id="phone"><div id="app"></div><div id="modal" hidden></div></div>
+<script>window.__MOBILE__=false;</script>
+<script>/* core: data, pricing, helpers. Shared by the dotcom and Design Builder prototypes. */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const moneyHTML = n => { const [d, c] = n.toFixed(2).split('.'); return '$' + Number(d).toLocaleString('en-US') + '<sup>' + c + '</sup>'; };
+const A = n => 'assets/' + n + '.jpg';
+const slug = s => s.toLowerCase().replace(/[^a-z]+/g, '-');
+
+/* ---------- colors ---------- */
+const FAMILIES = { 'Alpine Valley': 'White', 'Valle Nevado': 'Gray', 'Giallo Ornamental': 'Beige', 'Ubatuba': 'Black', 'Azul Platino': 'Gray', 'St. Cecilia': 'Beige', 'Bianco Antico': 'White', 'Gray Wave': 'Gray', 'Salinas White': 'White', 'Black Pearl': 'Black', 'Ashen White': 'Gray', 'New Caledonia': 'Beige', 'Cearra White': 'Gray', 'Iberian White': 'White', 'Silver Mist': 'Brown', 'Black Indiano': 'Black', 'Silver Falls': 'Gray', 'Saddle White': 'Gray', 'White Pebble': 'White', 'Amarello Ornamental': 'Brown', 'Black Mist Honed': 'Black', 'Steel Grey': 'Black', 'White Antico': 'White', 'Silver Grey': 'Gray', 'Silver Cloud': 'Gray', 'Siberian White': 'White' };
+const VEINS = ['Beige', 'Black', 'Blue', 'Brown', 'Copper', 'Cream', 'Dark Gray', 'Gold', 'Gray', 'Green', 'Light Gray', 'Solid White', 'Taupe', 'White', 'White-Cool'];
+const BRANDS = ['Caesarstone Quartz', 'Cambria', 'ECLOS Mineral Surface', 'Silestone Mineral Surface', 'Stonemark Quartz', 'Stonemark Quartz Printed', 'Viatera Quartz'];
+const FAM_LIST = ['Beige', 'Black', 'Brown', 'Gray', 'White'];
+function mkColor(name, img, price, was) {
+  /* prototype data: veining and brand are assigned deterministically from the name so the filters work */
+  const h = Array.from(name).reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  return { id: slug(name), name, img, price, was: was || 0, family: FAMILIES[name] || 'Gray', vein: VEINS[h % VEINS.length], brand: BRANDS[(h >>> 4) % BRANDS.length] };
+}
+/* dotcom list: ten colors from the production PIP in order, then the Design Builder set */
+const DOT_COLORS = [
+  ['Alpine Valley', 'p-alpine-valley', 50.40, 56], ['Valle Nevado', 'p-valle-nevado', 50.40, 56], ['Giallo Ornamental', 'p-giallo-ornamental', 50.40, 56],
+  ['Ubatuba', 'p-ubatuba', 50.40, 56], ['Azul Platino', 'p-azul-platino', 50.40, 56], ['St. Cecilia', 'p-st-cecilia', 50.40, 56],
+  ['Bianco Antico', 'p-bianco-antico', 71.10, 79], ['Gray Wave', 'p-gray-wave', 50.40, 56], ['Salinas White', 'p-salinas-white', 61.20, 68], ['Black Pearl', 'p-black-pearl', 61.20, 68],
+  ['Ashen White', 's-ashen-white', 50.40, 56], ['New Caledonia', 's-new-caledonia', 50.40, 56], ['Cearra White', 's-cearra-white', 50.40, 56], ['Iberian White', 's-iberian-white', 50.40, 56],
+  ['Silver Mist', 's-silver-mist', 50.40, 56], ['Black Indiano', 's-black-indiano', 61.20, 68], ['Silver Falls', 's-silver-falls', 61.20, 68], ['Saddle White', 's-saddle-white', 61.20, 68],
+  ['White Pebble', 's-white-pebble', 61.20, 68], ['Amarello Ornamental', 's-amarello-ornamental', 61.20, 68], ['Black Mist Honed', 's-black-mist-honed', 61.20, 68], ['Steel Grey', 's-steel-grey', 61.20, 68],
+  ['White Antico', 's-white-antico', 61.20, 68], ['Silver Grey', 's-silver-grey', 61.20, 68], ['Silver Cloud', 's-silver-cloud', 61.20, 68], ['Siberian White', 's-siberian-white', 71.10, 79]
+].map(c => mkColor(...c));
+const DB_COLORS = [
+  ['Ashen White', 38.70, 48], ['New Caledonia', 38.70, 0], ['Cearra White', 43.20, 48], ['Iberian White', 43.20, 48], ['Alpine Valley', 43.20, 48],
+  ['Azul Platino', 43.20, 48], ['Giallo Ornamental', 43.20, 48], ['Gray Wave', 43.20, 48], ['Silver Mist', 43.20, 48], ['St. Cecilia', 43.20, 48],
+  ['Ubatuba', 43.20, 48], ['Valle Nevado', 43.20, 48], ['Black Indiano', 54.00, 60], ['Silver Falls', 54.00, 60], ['Black Pearl', 54.00, 60],
+  ['Saddle White', 54.00, 60], ['White Pebble', 54.00, 60], ['Amarello Ornamental', 54.00, 60], ['Black Mist Honed', 54.00, 60], ['Salinas White', 54.00, 60],
+  ['Steel Grey', 54.00, 60], ['White Antico', 54.00, 60], ['Silver Grey', 54.00, 60], ['Silver Cloud', 54.00, 60], ['Siberian White', 63.90, 71]
+].map(c => mkColor(c[0], 's-' + slug(c[0]), c[1], c[2]));
+
+const EDGES = [['Bevel', 'bevel'], ['Bullnose', 'bullnose'], ['Double Radius', 'double'], ['Eased', 'eased'], ['Half Bullnose', 'half'], ['Ogee', 'ogee']];
+
+/* ---------- configuration ---------- */
+const SHAPE_DEFS = {
+  rect: { label: 'Rectangle', img: 'shape-rect', sides: [['A', 'Length (in.)', 140], ['B', 'Length (in.)', 26]], note: ['', '', 'No length needed.', 'No length needed.'] },
+  l: { label: 'L Shape', img: 'shape-l', sides: [['A', 'Length (in.)', 96], ['B', 'Length (in.)', 26], ['C', 'Length (in.)', 72], ['D', 'Length (in.)', 26]] },
+  u: { label: 'U Shape', img: 'shape-u', sides: [['A', 'Length (in.)', 120], ['B', 'Length (in.)', 26], ['C', 'Length (in.)', 84], ['D', 'Length (in.)', 84]] },
+  bat: { label: 'Batwing', img: 'shape-batwing', sides: [['A', 'Outer edge (in.)', 60], ['B', 'Wing depth (in.)', 26], ['C', 'Back edge (in.)', 96], ['D', 'Center depth (in.)', 26], ['E', 'Outer edge (in.)', 60], ['F', 'Wing depth (in.)', 26]] }
+};
+function newShape(type, n) {
+  const d = SHAPE_DEFS[type || 'rect'];
+  return { type: type || 'rect', dims: d.sides.map(s => s[2]), wall: [false, false, false, false, false, false], splash: [false, false, false, false, false, false], bsh: [4, 4, 4, 4, 4, 4], rot: 0, n: n || 1 };
+}
+function newConfig(colors) {
+  return {
+    shapes: [newShape('rect', 1)], active: 0, color: colors[0].id, edge: 'bevel',
+    corners: [0, 0, 0], sink: 0, plumbDisc: 'diy', plumbConn: 'diy', cutouts: [0, 0, 0], removal: 'diy',
+    oversized: true, zip: '75218', store: { name: 'White Rock #0550', addr: '11255 Garland Rd', city: 'Dallas, TX 75218' }, sample: []
+  };
+}
+function polygon(s) {
+  if (s.type === 'bat') return batPoly(s.dims);
+  const [a, b, c, d] = s.dims;
+  if (s.type === 'l') return [[0, 0], [a, 0], [a, b], [d, b], [d, c], [0, c]];
+  if (s.type === 'u') return [[0, 0], [a, 0], [a, c], [a - b, c], [a - b, b], [b, b], [b, d], [0, d]];
+  return [[0, 0], [a, 0], [a, b], [0, b]];
+}
+function polyArea(p) { let s = 0; for (let i = 0; i < p.length; i++) { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length]; s += x1 * y2 - x2 * y1; } return Math.abs(s) / 2; }
+function polyPerim(p) { let s = 0; for (let i = 0; i < p.length; i++) { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length]; s += Math.hypot(x2 - x1, y2 - y1); } return s; }
+function shapeError(s) {
+  if (s.type === 'bat') {
+    const [a, b, c, d, e, f] = s.dims;
+    for (let i = 0; i < 6; i++) { const v = s.dims[i]; if (!(v >= 12 && v <= 300)) return 'Enter ' + 'ABCDEF'[i] + ' between 12 and 300 inches.'; }
+    if (!(a > b && e > f)) return 'Wing edges A and E must be longer than their depths B and F.';
+    if (d < Math.max(b, f) * BAT_C) return 'D is too short for the wings. Enter at least ' + Math.ceil(Math.max(b, f) * BAT_C) + ' in.';
+    return '';
+  }
+  const [a, b, c, d] = s.dims;
+  for (let i = 0; i < (s.type === 'rect' ? 2 : 4); i++) { const v = s.dims[i]; if (!(v >= 12 && v <= 300)) return 'Enter ' + 'ABCD'[i] + ' between 12 and 300 inches.'; }
+  if (s.type === 'l' && !(c > b && d < a)) return 'For an L shape, C must be longer than B and D shorter than A.';
+  if (s.type === 'u' && !(c > b && d > b && a > 2 * b)) return 'For a U shape, C and D must be longer than B, and A longer than twice B.';
+  return '';
+}
+function shapeStats(s) {
+  if (shapeError(s)) return { sqft: 0, edge: 0, oversized: false };
+  const p = polygon(s), xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+  return { sqft: Math.ceil(polyArea(p) / 144), edge: Math.ceil(polyPerim(p) / 12), oversized: (s.type === 'bat' ? Math.max(...s.dims) : Math.max(w, h)) > 126 };
+}
+const COLORS_BY = list => id => list.find(c => c.id === id) || list[0];
+const PRICES = { corner: [0, 60, 135], plumbDisc: 155, plumbConn: 375, cutout: [[1, 120], [4, 20], [0, 25]], oversized: 250, removalSqft: 9 };
+function calc(cfg, colors) {
+  const col = COLORS_BY(colors)(cfg.color);
+  const st = cfg.shapes.map(shapeStats);
+  const sqft = st.reduce((n, s) => n + s.sqft, 0), edge = st.reduce((n, s) => n + s.edge, 0);
+  const over = st.some(s => s.oversized);
+  const lines = [];
+  const base = sqft * col.price;
+  lines.push(['Countertop', base]);
+  let extra = 0;
+  const overCharge = over && cfg.oversized ? PRICES.oversized : 0; if (overCharge) lines.push(['Oversized slab', overCharge]);
+  extra += overCharge;
+  cfg.corners.forEach((q, i) => { if (q && PRICES.corner[i]) { const v = q * PRICES.corner[i]; lines.push(['Corner radius x' + q, v]); extra += v; } });
+  cx(cfg); const ext = { disc: [0, 0], conn: [0, 0], rm: [0, 0], bs: [0, 0] };
+  cfg.sinkDet.slice(0, cfg.sink || 0).forEach((d, i) => {
+    if (d.src === 'now' && d.prod) { const p = SINK_PRODS.find(x => x[0] === d.prod); if (p) { const v = p[3] * d.qty, w = SINK_INSTALL * d.qty; lines.push(['Sink ' + (i + 1) + ': ' + p[1] + (d.qty > 1 ? ' x' + d.qty : ''), v], ['Sink ' + (i + 1) + ' installation' + (d.qty > 1 ? ' x' + d.qty : ''), w]); extra += v + w; } }
+    else if (d.src === 'later' && d.type) { const t = SINK_LATER.find(x => x[0] === d.type); if (t) { lines.push(['Sink ' + (i + 1) + ' cutout: ' + t[1], t[3]]); extra += t[3]; } }
+  });
+  const sinkMax = Math.max(1, cfg.sink || 0);
+  if (cfg.plumbDisc === 'pro') { const q = Math.min(cfg.discQty, sinkMax), v = PRICES.plumbDisc * q; ext.disc = [q, v]; lines.push(['Plumbing disconnect' + (q > 1 ? ' x' + q : ''), v]); extra += v; }
+  if (cfg.plumbConn === 'pro') { const q = Math.min(cfg.connQty, sinkMax); let v = PRICES.plumbConn * q; cfg.fix.slice(0, q).forEach(f => { v += Math.max(0, f - FIX_INCL) * FIX_EXTRA; }); ext.conn = [q, v]; lines.push(['Plumbing connect' + (q > 1 ? ' x' + q : ''), v]); extra += v; }
+  cfg.cutouts.forEach((q, i) => { const [free, each] = PRICES.cutout[i]; const paid = Math.max(0, q - free); if (paid) { const v = paid * each; lines.push([['Cooktop', 'Faucet', 'Outlet'][i] + ' cutout', v]); extra += v; } });
+  if (cfg.removal === 'pro') { const sq = cfg.rmSq == null ? sqft : cfg.rmSq, v = sq * rmRate(cfg.rmMat); ext.rm = [sq, v]; if (v) { lines.push(['Removal and haul away', v]); extra += v; }
+    if (cfg.bsRm === 'yes' && cfg.bsSq > 0) { const w = cfg.bsSq * rmRate(cfg.bsMat); ext.bs = [cfg.bsSq, w]; lines.push(['Backsplash removal', w]); extra += w; } }
+  const total = Math.round((base + extra) * 100) / 100;
+  const was = col.was ? Math.round((sqft * col.was + extra) * 100) / 100 : total;
+  const save = Math.round((was - total) * 100) / 100;
+  return { col, sqft, edge, over, total, was, save, pct: was ? Math.round(save / was * 100) : 0, lines, st, ext, valid: st.every(s => s.sqft > 0) };
+}
+function specRows(cfg, r) {
+  const rows = [['Color', r.col.name], ['Sq. Ft. Price', money(r.col.price) + ' / sq. ft.'], ['Countertops Sq.ft.', r.sqft + ' sq. ft.']];
+  cfg.shapes.forEach((s, i) => rows.push(['  Shape ' + (i + 1), r.st[i].sqft + ' sq. ft.']));
+  rows.push(['Total Linear Finished Edge', r.edge + ' ft.'], ['Thickness', '3 cm'], ['Edge Thickness', '3 cm'], ['Edge Style', EDGES.find(e => e[1] === cfg.edge)[0]]);
+  [['Corner Radius: 0" - 3/4"', 0], ['Corner Radius: 3/4" - 18"', 1], ['Corner Radius: 18" - 42"', 2]].forEach(([l, i]) => rows.push([l, cfg.corners[i] ? 'x' + cfg.corners[i] : '']));
+  rows.push(['Sink', cfg.sink ? cfg.sink + ' sink' + (cfg.sink > 1 ? 's' : '') : 'None']);
+  if (cfg.sink) rows.push(['Plumbing disconnect', cfg.plumbDisc === 'pro' ? 'Home Depot Pro' : 'DIY'], ['Plumbing connect', cfg.plumbConn === 'pro' ? 'Home Depot Pro' : 'DIY']);
+  [['Cooktop Cutout', 0], ['Faucet Cutout', 1], ['Outlet Cutout', 2]].forEach(([l, i]) => { if (cfg.cutouts[i]) rows.push([l, 'x' + cfg.cutouts[i]]); });
+  if (r.over) rows.push(['Oversized Slab', cfg.oversized ? 'Yes (+$250)' : 'No']);
+  rows.push(['Removal', cfg.removal === 'pro' ? 'Home Depot Pro' : 'DIY']);
+  return rows;
+}
+
+/* ---------- shape drawing (SVG) ---------- */
+let patSeq = 0;
+function shapeSVG(s, color, W, H) {
+  const err = shapeError(s);
+  if (s.type === 'bat') return batSVG(s, color, err);
+  let p = polygon(s).map(q => q.slice());
+  if (err) p = polygon(newShape(s.type));
+  for (let k = 0; k < (s.rot % 4 + 4) % 4; k++) p = p.map(([x, y]) => [-y, x]);
+  const minx = Math.min(...p.map(q => q[0])), miny = Math.min(...p.map(q => q[1]));
+  p = p.map(([x, y]) => [x - minx, y - miny]);
+  const w = Math.max(...p.map(q => q[0])), h = Math.max(...p.map(q => q[1]));
+  const pd = { l: 48, r: 48, t: 52, b: 48 };
+  if (!err && s.splash) (s.type === 'rect' ? [0, 1, 2, 3] : (s.type === 'l' ? [0, 1, 4, 3] : [0, 1, 7, 6])).forEach((ei, k) => {
+    if (!s.splash[k]) return;
+    const [a1, b1] = p[ei], [a2, b2] = p[(ei + 1) % p.length], mx0 = (a1 + a2) / 2, my0 = (b1 + b2) / 2;
+    let nx = b2 - b1, ny = -(a2 - a1); const lg = Math.hypot(nx, ny) || 1; nx /= lg; ny /= lg;
+    if ((mx0 + nx - w / 2) * (mx0 - w / 2) + (my0 + ny - h / 2) * (my0 - h / 2) < 0) { nx = -nx; ny = -ny; }
+    if (Math.abs(nx) > Math.abs(ny)) pd[nx > 0 ? 'r' : 'l'] += 34; else pd[ny > 0 ? 'b' : 't'] += 34;
+  });
+  const sc = Math.min((W - pd.l - pd.r) / w, (H - pd.t - pd.b) / h);
+  const ox = pd.l + (W - pd.l - pd.r - w * sc) / 2, oy = pd.t + (H - pd.t - pd.b - h * sc) / 2;
+  const pts = p.map(([x, y]) => (ox + x * sc).toFixed(1) + ',' + (oy + y * sc).toFixed(1)).join(' ');
+  const id = 'pt' + (++patSeq);
+  const labels = [];
+  const names = 'ABCDEF';
+  const poly = p;
+  /* label first four edges by letter at their midpoints */
+  const edgesIdx = s.type === 'rect' ? [0, 1] : s.type === 'l' ? [0, 1, 4, 3] : [0, 1, 7, 6];
+  const splIdx = s.type === 'rect' ? [0, 1, 2, 3] : edgesIdx, spl = {}, strips = [], BG = 16, bth = v => Math.max(14, Math.min(44, v * sc));
+  splIdx.forEach((ei, k) => { if (!err && s.splash && s.splash[k]) spl[ei] = bshVal(s, k); });
+  Object.keys(spl).forEach(key => {
+    const i = +key, BT = bth(spl[i]), [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
+    const X1 = ox + x1 * sc, Y1 = oy + y1 * sc, X2 = ox + x2 * sc, Y2 = oy + y2 * sc, mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2, cx = ox + w * sc / 2, cy = oy + h * sc / 2, f = n => n.toFixed(1);
+    let ux = Y2 - Y1, uy = -(X2 - X1); const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
+    if ((mx + ux - cx) * (mx - cx) + (my + uy - cy) * (my - cy) < 0) { ux = -ux; uy = -uy; }
+    const pt = (X, Y, d) => f(X + ux * d) + ',' + f(Y + uy * d);
+    strips.push('<polygon points="' + pt(X1, Y1, BG) + ' ' + pt(X2, Y2, BG) + ' ' + pt(X2, Y2, BG + BT) + ' ' + pt(X1, Y1, BG + BT) + '" fill="url(#' + id + ')" filter="url(#' + id + 's)"/>' +
+      '<line x1="' + f(X1 + ux * 4) + '" y1="' + f(Y1 + uy * 4) + '" x2="' + f(X2 + ux * 4) + '" y2="' + f(Y2 + uy * 4) + '" stroke="#000" stroke-width="4"/>');
+    if (l > 90) { const sx = mx + ux * (BG + BT / 2), sy = my + uy * (BG + BT / 2), ang = Math.abs(ux) > Math.abs(uy) ? -90 : 0; strips.push('<g transform="rotate(' + ang + ' ' + f(sx) + ' ' + f(sy) + ')"><rect x="' + f(sx - 37) + '" y="' + f(sy - 10) + '" width="74" height="20" rx="4" fill="#fff"/><text x="' + f(sx) + '" y="' + f(sy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#222">Backsplash</text></g>'); }
+  });
+  const lab = (i, t, val) => {
+    const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
+    const X1 = ox + x1 * sc, Y1 = oy + y1 * sc, X2 = ox + x2 * sc, Y2 = oy + y2 * sc;
+    const mx = (X1 + X2) / 2, my = (Y1 + Y2) / 2, cx = ox + w * sc / 2, cy = oy + h * sc / 2;
+    let ux = Y2 - Y1, uy = -(X2 - X1); const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
+    if ((mx + ux - cx) * (mx - cx) + (my + uy - cy) * (my - cy) < 0) { ux = -ux; uy = -uy; }
+    const o = spl[i] ? BG + bth(spl[i]) + 14 : 24, tk = 6, ax = X1 + ux * o, ay = Y1 + uy * o, bx = X2 + ux * o, by = Y2 + uy * o, f = n => n.toFixed(1);
+    const ln = (p, q, r, u) => '<line x1="' + f(p) + '" y1="' + f(q) + '" x2="' + f(r) + '" y2="' + f(u) + '" stroke="' + (BAT_FOCUS === t ? '#c14c00' : '#b9b9b9') + '" stroke-width="' + (BAT_FOCUS === t ? 3 : 1.5) + '" stroke-linecap="round"/>';
+    const txt = val === '' || val == null ? '' : ' ' + val + '\u2033', pw = 16 + 7 * (1 + txt.length);
+    labels.push(ln(ax, ay, bx, by) + ln(ax - ux * tk, ay - uy * tk, ax + ux * tk, ay + uy * tk) + ln(bx - ux * tk, by - uy * tk, bx + ux * tk, by + uy * tk) +
+      '<text x="' + f((ax + bx) / 2) + '" y="' + f((ay + by) / 2 + 4.5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + (BAT_FOCUS === t ? '#c14c00' : '#3a3a3a') + '" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">' + t + '</text>');
+  };
+  edgesIdx.forEach((ei, k) => lab(ei, names[k], err ? '' : s.dims[k]));
+  const cxm = ox + w * sc / 2, cym = oy + h * sc / 2;
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="shape-svg" role="img" aria-label="' + esc(SHAPE_DEFS[s.type].label) + ' countertop drawing"><defs><pattern id="' + id + '" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="' + A(color.img) + '" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern><filter id="' + id + 's" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.28"/></filter></defs><polygon points="' + pts + '" fill="url(#' + id + ')" filter="url(#' + id + 's)"/>' + strips.join('') + labels.join('') + chipG(p.map(([x, y]) => [ox + x * sc, oy + y * sc]), s.n) + '</svg>';
+}
+
+/* ---------- batwing island (variant) ---------- */
+let BAT_FOCUS = '';
+const BAT_ANG = 35 * Math.PI / 180, BAT_C = Math.cos(BAT_ANG), BAT_S = Math.sin(BAT_ANG);
+/* One merged outline: left wing hinged at the back-left corner, right wing at the back-right corner. Lengths A to F in inches. */
+function batPoly(dims) {
+  const [a, b, c, d, e, f] = dims.map(Number);
+  const L = (u, v) => [-u * BAT_C + v * BAT_S, u * BAT_S + v * BAT_C];
+  const R = (u, v) => [c + u * BAT_C - v * BAT_S, u * BAT_S + v * BAT_C];
+  const cl = (u, m) => Math.max(0, Math.min(m, u));
+  const right = d <= f / BAT_C ? [R(cl((d - f * BAT_C) / BAT_S, e), f)] : [[c, f / BAT_C], [c, d]];
+  const left = d <= b / BAT_C ? [L(cl((d - b * BAT_C) / BAT_S, a), b)] : [[0, d], [0, b / BAT_C]];
+  return [L(a, 0), [0, 0], [c, 0], R(e, 0), R(e, f)].concat(right, left, [L(a, b)]);
+}
+const hasBat = cfg => cfg.shapes.some(s => s.type === 'bat');
+const bshVal = (s, i) => (s.bsh && s.bsh[i]) || 4;
+const bshField = (s, i) => s.splash[i] ? '<label class="bsl" for="bsh' + i + '">Backsplash Height (in.)</label><input id="bsh' + i + '" class="dim bsh" inputmode="numeric" data-bsh="' + i + '" value="' + bshVal(s, i) + '">' : '';
+function batRows(s) {
+  const f = (i, L, label, splash) => '<div class="mrow"><div class="ml"><b>' + L + '</b> <label for="dim' + i + '">' + label + '</label><input id="dim' + i + '" class="dim" inputmode="numeric" data-dim="' + i + '" value="' + s.dims[i] + '"' + (i === 3 ? ' aria-describedby="dhelp"' : '') + '></div><div class="mc">' + (splash ? '<label class="cb"><input type="checkbox" data-act="splash" data-i="' + i + '" ' + (s.splash[i] ? 'checked' : '') + '><span></span>Add same-material backsplash</label>' + bshField(s, i) : '') + '</div></div>';
+  return '<div class="bw"><div class="bwg">LEFT WING</div>' + f(0, 'A', 'Outer edge (in.)', 1) + f(1, 'B', 'Wing depth (in.)', 0) +
+    '<div class="bwg">CENTER</div>' + f(2, 'C', 'Back edge (in.)', 1) + f(3, 'D', 'Center depth (in.)', 0) +
+    '<p class="bwh" id="dhelp">Measure from the front edge to the back in the center of your countertop. This may be the same as your wing depths.</p><a href="#" class="bwlk" data-act="howd">Where do I measure D?</a>' +
+    '<div class="bwg">RIGHT WING</div>' + f(4, 'E', 'Outer edge (in.)', 1) + f(5, 'F', 'Wing depth (in.)', 0) + '</div>';
+}
+/* mode: '' full drawing with guides and values, 'label' guides with letters only, 'mini' outline only */
+function batSVG(s, color, err, mode) {
+  const mini = mode === 'mini', lab = mode === 'label', mob = !!window.__MOBILE__;
+  const dims = err ? newShape('bat').dims : s.dims;
+  const poly = batPoly(dims), c = dims[2], d = dims[3];
+  const rot = err ? 0 : (((s.rot || 0) % 4) + 4) % 4;
+  const rt = (x, y) => { for (let q = 0; q < rot; q++) { const t = x; x = -y; y = t; } return [x, y]; };
+  const rp = poly.map(p => rt(p[0], p[1]));
+  const xs = rp.map(p => p[0]), ys = rp.map(p => p[1]);
+  const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+  const W = mini ? 300 : (mob ? 340 : 520);
+  const anyS = !mini && !err && s.splash && (s.splash[0] || s.splash[2] || s.splash[4]);
+  const padX = mini ? 8 : (mob ? 52 : 70) + (anyS ? 30 : 0), padT = mini ? 8 : 52 + (anyS ? 50 : 0), padB = mini ? 8 : 44;
+  const k = Math.min((W - 2 * padX) / (maxx - minx), (300 - padT - padB) / (maxy - miny));
+  const ox = (W - (maxx - minx) * k) / 2 - minx * k, oy = padT - miny * k;
+  const H = Math.round(padT + (maxy - miny) * k + padB);
+  const P = (x, y) => { const r = rt(x, y); return [ox + r[0] * k, oy + r[1] * k]; };
+  const pts = poly.map(p => P(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ');
+  const id = 'pt' + (++patSeq);
+  const defs = '<defs>' + (color ? '<pattern id="' + id + '" patternContentUnits="objectBoundingBox" width="1" height="1"><image href="' + A(color.img) + '" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>' : '') + '<filter id="' + id + 's" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000" flood-opacity="0.28"/></filter></defs>';
+  let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="shape-svg' + (mini ? ' mini' : '') + '" role="img" aria-label="Batwing countertop drawing">' + defs +
+    '<polygon points="' + pts + '" fill="' + (color ? 'url(#' + id + ')' : '#e9e4d6') + '" filter="url(#' + id + 's)"/>';
+  if (mini) return out + '</svg>';
+  const ink = '#3a3a3a', acc = '#c14c00', off = 24;
+  let lines = '', pills = '';
+  const guide = (L, p0, p1, nx, ny, o, tk) => {
+    [nx, ny] = rt(nx, ny);
+    const on = BAT_FOCUS === L, col = on ? acc : '#b9b9b9', sw = on ? 3 : 1.5;
+    const x0 = p0[0] + nx * o, y0 = p0[1] + ny * o, x1 = p1[0] + nx * o, y1 = p1[1] + ny * o;
+    const ln1 = (ax, ay, bx, by, c2, w2) => '<line x1="' + ax.toFixed(1) + '" y1="' + ay.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + c2 + '" stroke-width="' + w2 + '" stroke-linecap="round"/>';
+    const ln = (ax, ay, bx, by) => ln1(ax, ay, bx, by, col, sw), hl = (ax, ay, bx, by) => L === 'D' ? ln1(ax, ay, bx, by, '#fff', sw + 3.5) : '';
+    lines += hl(x0, y0, x1, y1) + hl(x0 - nx * tk, y0 - ny * tk, x0 + nx * tk, y0 + ny * tk) + hl(x1 - nx * tk, y1 - ny * tk, x1 + nx * tk, y1 + ny * tk) + ln(x0, y0, x1, y1) + ln(x0 - nx * tk, y0 - ny * tk, x0 + nx * tk, y0 + ny * tk) + ln(x1 - nx * tk, y1 - ny * tk, x1 + nx * tk, y1 + ny * tk);
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, txt = lab ? '' : ' ' + (dims['ABCDEF'.indexOf(L)] || '?') + '″';
+    const w = lab ? 28 : 16 + 7 * (1 + txt.length);
+    if (L === 'D') pills += '<g><rect x="' + (mx - 14).toFixed(1) + '" y="' + (my - 11).toFixed(1) + '" width="28" height="22" rx="11" fill="' + (on ? acc : '#fff') + '" stroke="' + (on ? acc : ink) + '" stroke-width="1.5"/><text x="' + mx.toFixed(1) + '" y="' + (my + 4.5).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + (on ? '#fff' : '#1d1d1b') + '" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">D</text></g>';
+    else pills += '<text x="' + mx.toFixed(1) + '" y="' + (my + 4.5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + (on ? acc : ink) + '" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">' + L + '</text>';
+  };
+  const Lp = (u, v) => P(-u * BAT_C + v * BAT_S, u * BAT_S + v * BAT_C), Rp = (u, v) => P(c + u * BAT_C - v * BAT_S, u * BAT_S + v * BAT_C);
+  const a = dims[0], b = dims[1], e = dims[4], f = dims[5];
+  const BG = 16, bth = v => Math.max(14, Math.min(36, v * k)), sp = {};
+  if (!err && s.splash) [0, 2, 4].forEach(i => { if (s.splash[i]) sp[i] = bth(bshVal(s, i)); });
+  const stripFor = (i, p0, p1, nx0, ny0) => {
+    const [nx, ny] = rt(nx0, ny0), th = sp[i], fm = n => n.toFixed(1), len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), pt = (p, d) => fm(p[0] + nx * d) + ',' + fm(p[1] + ny * d);
+    let o = '<polygon points="' + pt(p0, BG) + ' ' + pt(p1, BG) + ' ' + pt(p1, BG + th) + ' ' + pt(p0, BG + th) + '" fill="' + (color ? 'url(#' + id + ')' : '#e9e4d6') + '" filter="url(#' + id + 's)"/>' +
+      '<line x1="' + fm(p0[0] + nx * 4) + '" y1="' + fm(p0[1] + ny * 4) + '" x2="' + fm(p1[0] + nx * 4) + '" y2="' + fm(p1[1] + ny * 4) + '" stroke="#000" stroke-width="4"/>';
+    if (len > 90) { const sx = (p0[0] + p1[0]) / 2 + nx * (BG + th / 2), sy = (p0[1] + p1[1]) / 2 + ny * (BG + th / 2); let ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180; o += '<g transform="rotate(' + ang.toFixed(1) + ' ' + fm(sx) + ' ' + fm(sy) + ')"><rect x="' + fm(sx - 37) + '" y="' + fm(sy - 10) + '" width="74" height="20" rx="4" fill="#fff"/><text x="' + fm(sx) + '" y="' + fm(sy + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">Backsplash</text></g>'; }
+    return o;
+  };
+  if (sp[0] !== undefined) out += stripFor(0, Lp(0, 0), Lp(a, 0), -BAT_S, -BAT_C);
+  if (sp[2] !== undefined) out += stripFor(2, P(0, 0), P(c, 0), 0, -1);
+  if (sp[4] !== undefined) out += stripFor(4, Rp(0, 0), Rp(e, 0), BAT_S, -BAT_C);
+  const go = i => sp[i] !== undefined ? BG + sp[i] + 14 : off;
+  guide('C', P(0, 0), P(c, 0), 0, -1, go(2), 6);
+  guide('A', Lp(0, 0), Lp(a, 0), -BAT_S, -BAT_C, go(0), 6);
+  guide('B', Lp(a, 0), Lp(a, b), -BAT_C, BAT_S, off, 6);
+  guide('E', Rp(0, 0), Rp(e, 0), BAT_S, -BAT_C, go(4), 6);
+  guide('F', Rp(e, 0), Rp(e, f), BAT_C, BAT_S, off, 6);
+  guide('D', P(c / 2, 0), P(c / 2, d), 1, 0, 0, 6);
+  /* D runs over the swatch, so it is drawn last and on top of the fill */
+  let chip = '';
+  if (!lab && !mob && k > 1.8) { const [cx, cy] = P(c * 0.2, d / 2); chip = '<g><rect x="' + (cx - 28).toFixed(1) + '" y="' + (cy - 11).toFixed(1) + '" width="56" height="22" rx="4" fill="#fff" stroke="#ccc"/><text x="' + cx.toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">Shape ' + s.n + '</text></g>'; }
+  return out + chip + lines + pills + '</svg>';
+}
+function batFig() { const was = BAT_FOCUS; BAT_FOCUS = 'D'; const svg = batSVG(newShape('bat'), null, '', 'label'); BAT_FOCUS = was; return svg; }
+function shapeFig(cfg, col) { return cfg.shapes.map(s => s.type === 'bat' && !shapeError(s) ? '<div class="shp-fig">' + batSVG(s, col, '', 'mini') + '</div>' : '').join(''); }
+function shapeLine(cfg) { return cfg.shapes.map((s, i) => s.type === 'bat' ? 'Shape ' + (i + 1) + ': Batwing (A ' + s.dims[0] + ', B ' + s.dims[1] + ', C ' + s.dims[2] + ', D ' + s.dims[3] + ', E ' + s.dims[4] + ', F ' + s.dims[5] + ' in.)<br>' : '').join(''); }
+const BAT_STEPS = [
+  '<b>Left wing.</b> Measure A along the long outer edge, from the back corner to the end of the wing. Measure B across the end of the wing, from the back edge to the front edge.',
+  '<b>Center section.</b> Measure C along the back edge, from one wing corner to the other. Then measure D straight out from the wall to the front edge of the center section, square to the back edge. Do not follow the angled edges of the wings.',
+  '<b>Right wing.</b> Measure E and F the same way as A and B. Measure each wing, even if they look the same.',
+  '<b>Tip for D.</b> If the center section is the same depth as the wings, D will match B. Not sure? Enter your best measurement. Your professional measure confirms the number, and any price change needs your approval.'
+];
+
+/* "Shape n" chip drawn on top of the shape, at a point inside the outline nearest its center */
+function chipG(pp, n, dy) {
+  const inside = (x, y) => { let c = false; for (let i = 0, j = pp.length - 1; i < pp.length; j = i++) { const [xi, yi] = pp[i], [xj, yj] = pp[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const xs = pp.map(q => q[0]), ys = pp.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  let cx = pp.reduce((a, q) => a + q[0], 0) / pp.length, cy = pp.reduce((a, q) => a + q[1], 0) / pp.length;
+  const fits = (x, y) => inside(x - 28, y - 11) && inside(x + 28, y - 11) && inside(x - 28, y + 11) && inside(x + 28, y + 11);
+  if (!fits(cx, cy)) { let best = null, bd = 1e9; for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) { const x = x0 + (x1 - x0) * i / 30, y = y0 + (y1 - y0) * j / 30; if (fits(x, y)) { const d = Math.hypot(x - cx, y - cy); if (d < bd) { bd = d; best = [x, y]; } } } if (best) { cx = best[0]; cy = best[1]; } }
+  return '<g><rect x="' + (cx - 28).toFixed(1) + '" y="' + (cy - 11).toFixed(1) + '" width="56" height="22" rx="4" fill="#fff" stroke="#ccc"/><text x="' + cx.toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#222" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">Shape ' + n + '</text></g>';
+}
+/* ---------- sinks, plumbing, removal (variant data and helpers) ---------- */
+const SINK_PRODS = [
+  ['gb5050', 'Double Bowl Equal', 'GB 5050-3118', 309, 'double'], ['gb3018', 'Large Rectangular', 'GB 3018', 309, 'rect'], ['gb2318', 'Rectangular Sink', 'GB 2318', 263, 'small'],
+  ['gbwel', 'Rectangular Welded Single', 'GB WEL-3219', 365, 'rect'], ['gb2321', 'D-Shaped Single Bowl', 'GB 2321', 275, 'dshape'],
+  ['gb2420', 'Single Bowl Drop-In', 'GB 2420', 249, 'small'], ['gb2515', 'Large Single Bowl', 'GB 2515', 329, 'rect'], ['gb2610', 'Equal Double Bowl Drop-In', 'GB 2610', 289, 'double']
+];
+const SINK_LATER = [['dropin', 'Drop-In Sink', '+$120', 120], ['ukit', 'Undermount Kitchen', 'Starting at $250', 250], ['uvan', 'Undermount Vanity', '+$175', 175], ['farm', 'Farmhouse Sink', '+$250', 250]];
+const RM_MATS = [['lam', 'Laminate', 9], ['tile', 'Tile', 11], ['solid', 'Solid Surface', 12], ['stone', 'Granite or Stone', 14]];
+const SINK_INSTALL = 250, FIX_INCL = 4, FIX_EXTRA = 175;
+function cx(cfg) {
+  const n = cfg.sink || 0;
+  cfg.sinkDet = cfg.sinkDet || [];
+  while (cfg.sinkDet.length < n) cfg.sinkDet.push({ src: null, prod: null, qty: 1, type: null });
+  if (cfg.discQty == null) cfg.discQty = 1;
+  if (cfg.connQty == null) cfg.connQty = 1;
+  cfg.fix = cfg.fix || [1];
+  while (cfg.fix.length < cfg.connQty) cfg.fix.push(1);
+  if (!cfg.rmMat) cfg.rmMat = 'lam';
+  if (!cfg.bsMat) cfg.bsMat = 'lam';
+  if (cfg.bsRm === undefined) cfg.bsRm = null;
+  if (cfg.bsSq == null) cfg.bsSq = 0;
+  if (cfg.rmSq === undefined) cfg.rmSq = null;
+  return cfg;
+}
+const rmRate = id => (RM_MATS.find(m => m[0] === id) || RM_MATS[0])[2];
+/* ---------- tiny state helpers ---------- */
+function persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { } }
+function restore(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+function toast(msg, ms) { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.innerHTML = msg; t.className = 'on'; clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', ms || 4200); }
+
+/* configurator component shared by both skins. ctx = {cfg, colors, db, onPrimary, modal(html), close(), res()} */
+const ConfUI = (() => {
+  const UI = { q: '', sort: 'top', family: '', shown: 12, spg: {}, note: true, side: false, sfam: [], svein: [], sbrand: [], open: {} };
+  const SECS = ['measure', 'surface', 'color', 'thick', 'edges', 'corners', 'sinks', 'plumb', 'cut', 'removal'];
+  const radio = (on, act, label, sub, extra) => '<label class="rad"><input type="radio" ' + (on ? 'checked' : '') + ' data-act="' + act + '"><span class="dot"></span><span class="rl"><b>' + label + '</b>' + (extra || '') + (sub ? '<i>' + sub + '</i>' : '') + '</span></label>';
+  const stepper = (k, i, v) => '<div class="step"><button type="button" data-act="step" data-k="' + k + '" data-i="' + i + '" data-d="-1" aria-label="Decrease">&minus;</button><input readonly value="' + v + '" aria-label="Quantity"><button type="button" data-act="step" data-k="' + k + '" data-i="' + i + '" data-d="1" aria-label="Increase">+</button></div>';
+  const info = '<span class="ico-i" aria-hidden="true">i</span>';
+  const rad2 = (name, on, act, data, label, sub, extra) => '<label class="rad"><input type="radio" name="' + name + '" ' + (on ? 'checked' : '') + ' data-act="' + act + '"' + Object.keys(data || {}).map(k => ' data-' + k + '="' + data[k] + '"').join('') + '><span class="dot"></span><span class="rl"><b>' + label + '</b>' + (extra || '') + (sub ? '<i>' + sub + '</i>' : '') + '</span></label>';
+  const detL = ' <a href="#" class="det" data-act="det">' + info + ' See details</a>';
+  const sinkArt = k => {
+    const bas = (x, y, w, h) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#c9c9c9" stroke="#8d8d8d" stroke-width="1.5"/><circle cx="' + (x + w / 2) + '" cy="' + (y + h / 2 - 3) + '" r="5" fill="#eee" stroke="#777"/>';
+    const b = k === 'double' ? bas(10, 10, 46, 50) + bas(64, 10, 46, 50) : k === 'dshape' ? '<path d="M14 12h92v20a46 28 0 0 1-92 0z" fill="#c9c9c9" stroke="#8d8d8d" stroke-width="1.5"/><circle cx="60" cy="30" r="5" fill="#eee" stroke="#777"/>' : k === 'small' ? bas(24, 16, 72, 38) : bas(10, 10, 100, 50);
+    return '<svg viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="2" width="116" height="66" rx="10" fill="#e6e6e6" stroke="#9a9a9a" stroke-width="2"/>' + b + '</svg>';
+  };
+  const chevL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', chevR = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+  const SK_PER = 5;
+  const sinkBlock = (c, i) => {
+    const d = c.cfg.sinkDet[i], pg = UI.spg[i] || 0, pages = Math.ceil(SINK_PRODS.length / SK_PER);
+    let h = '<div class="skb"><h3 class="sk-h">Sink ' + (i + 1) + '</h3><p class="q2">Where will this sink come from?</p>' +
+      rad2('sk-src-' + i, d.src === 'now', 'sinksrc', { i: i, v: 'now' }, 'Choose One Now', '', detL) + rad2('sk-src-' + i, d.src === 'later', 'sinksrc', { i: i, v: 'later' }, 'Provide One Later', '', detL);
+    if (d.src === 'now') {
+      h += '<div class="skg">' + SINK_PRODS.slice(pg * SK_PER, pg * SK_PER + SK_PER).map(p => {
+        const on = d.prod === p[0];
+        return '<div class="skc-w"><button type="button" class="skc' + (on ? ' on' : '') + '" data-act="sinkprod" data-i="' + i + '" data-v="' + p[0] + '" aria-pressed="' + on + '"><span class="skc-i">' + sinkArt(p[4]) + '</span><b>GLACIER BAY</b><span class="skn">' + p[1] + '</span><span class="skd">' + info + ' <u>See details</u></span><small>Model #:' + p[2] + '</small><span class="skp"><sup>$</sup>' + p[3] + '<sup>00</sup></span><em>+$' + SINK_INSTALL + ' installation cost</em></button>' + (on ? stepper('sinkq', i, d.qty) : '') + '</div>';
+      }).join('') + '</div><div class="skpg"><button type="button" data-act="sinkpg" data-i="' + i + '" data-d="-1" aria-label="Previous page"' + (pg === 0 ? ' disabled' : '') + '>' + chevL + '</button><span>' + (pg + 1) + '/' + pages + '</span><button type="button" data-act="sinkpg" data-i="' + i + '" data-d="1" aria-label="Next page"' + (pg >= pages - 1 ? ' disabled' : '') + '>' + chevR + '</button></div>';
+    } else if (d.src === 'later') {
+      h += '<p class="q2 mt">What type of sink will you provide? <b>Sink must be present at time of professional measure.</b> Your first drop-in sink cutout or cooktop cutout is included.</p>' + SINK_LATER.map(t => rad2('sk-type-' + i, d.type === t[0], 'sinktype', { i: i, v: t[0] }, t[1], t[2], detL)).join('');
+    }
+    return h + '</div>';
+  };
+  const rmSel = (id, val) => '<select id="' + id + '" class="rmsel" aria-label="Material">' + RM_MATS.map(m => '<option value="' + m[0] + '"' + (val === m[0] ? ' selected' : '') + '>' + m[1] + ' - ' + money(m[2]) + ' / sq. ft.</option>').join('') + '</select>';
+  const rmCalc = (sq, mat) => '&times;' + money(rmRate(mat)) + ' / sq. ft. =' + money(sq * rmRate(mat));
+  const svgA = 'viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const srchIco = '<span class="si"><svg ' + svgA + '><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>';
+  const srchX = '<button type="button" class="srch-x" data-act="clearq" aria-label="Clear search"><svg ' + svgA + '><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
+
+  function filtered(c) {
+    let list = c.colors.filter(x => (!UI.q || x.name.toLowerCase().includes(UI.q.toLowerCase())) && (!UI.family || x.family === UI.family) && (!UI.side || ((!UI.sfam.length || UI.sfam.includes(x.family)) && (!UI.svein.length || UI.svein.includes(x.vein)) && (!UI.sbrand.length || UI.sbrand.includes(x.brand)))));
+    if (UI.sort === 'low') list = list.slice().sort((a, b) => a.price - b.price);
+    else if (UI.sort === 'high') list = list.slice().sort((a, b) => b.price - a.price);
+    else if (UI.sort === 'name') list = list.slice().sort((a, b) => a.name.localeCompare(b.name));
+    return list;
+  }
+  function swatch(col, cfg, c) {
+    const sel = cfg.color === col.id;
+    const price = col.was ? '<s>' + money(col.was) + '</s><div class="sp"><span class="sb"><img src="' + A('badge') + '" alt="Special Buy"></span><b>' + moneyHTML(col.price) + '</b><small>/sq. ft.</small></div><div class="sv">Save ' + money(col.was - col.price) + ' (' + Math.round((col.was - col.price) / col.was * 100) + '%)</div>' : '<div class="sp"><b>' + moneyHTML(col.price) + '</b><small>/sq. ft.</small></div>';
+    return '<div class="sw' + (sel ? ' sel' : '') + '"><button class="sw-pick" data-act="pickcolor" data-id="' + col.id + '" aria-pressed="' + sel + '" aria-label="Select ' + esc(col.name) + '"><span class="sw-img"><img src="' + A(col.img) + '" alt="">' + (sel && c.db ? '<span class="chk">&#10003;</span>' : '') + '</span><span class="sw-b"><small>' + (UI.side ? esc(col.brand) : (c.db ? 'Stonemark Granite' : 'Natural Stone')) + '</small><b>' + esc(col.name) + '</b>' + price + '</span></button><button class="sw-qv" data-act="qv" data-id="' + col.id + '">Quick View' + (UI.side ? ' &amp; Sample' : '') + '</button></div>';
+  }
+  /* product page: sticky sidebar (selected color + filters) beside the swatch grid */
+  function sideColor(c, list, cur, cards) {
+    const chev = '<svg ' + svgA + '><path d="M4 8.5l8 8 8-8"/></svg>';
+    const cam = '<svg ' + svgA + '><path d="M3 9a2 2 0 0 1 2-2h1.5V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3"/></svg>';
+    const facc = (k, title, opts, sel, count) => {
+      const open = !!UI.open[k];
+      return '<div class="facc"><button type="button" class="facc-h' + (open ? ' open' : '') + '" data-act="ftoggle" data-k="' + k + '" aria-expanded="' + open + '"><span>' + title + '</span>' + chev + '</button>' +
+        (open ? '<div class="facc-b">' + opts.map(o => '<label class="fcb"><input type="checkbox" data-act="fcheck" data-k="' + k + '" data-v="' + esc(o) + '"' + (sel.includes(o) ? ' checked' : '') + '><span class="fbox"></span><span>' + esc(o) + ' (' + count(o) + ')</span></label>').join('') + '</div>' : '') + '</div>';
+    };
+    const search = '<label class="srch"><input id="cq" placeholder="Search Color" value="' + esc(UI.q) + '" aria-label="Search color">' + (UI.q ? srchX : srchIco) + '</label>';
+    const sort = '<label class="selb sortb"><span>Sort By:</span><select id="cs" aria-label="Sort by">' + [['top', 'Top Sellers'], ['low', 'Price: Low to High'], ['high', 'Price: High to Low'], ['name', 'Name: A to Z']].map(o => '<option value="' + o[0] + '"' + (UI.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>';
+    return '<h2>Colors</h2><p>Select the color of your countertop.</p><div class="cside"><div class="cside-l"><div class="selcard"><div class="selcard-t">Selected Color: <b>' + esc(cur.name) + '</b></div><img class="selcard-i" src="' + A(cur.img) + '" alt="' + esc(cur.name) + ' swatch"><button class="primary" data-act="design">Design and Purchase</button><button class="roomvo" data-act="roomvo">' + cam + 'See This In My Room</button></div>' +
+      facc('fam', 'Color Family', FAM_LIST, UI.sfam, o => c.colors.filter(x => x.family === o).length) +
+      facc('vein', 'Veining / Secondary Color', VEINS, UI.svein, o => c.colors.filter(x => x.vein === o).length) +
+      facc('brand', 'Brand', BRANDS, UI.sbrand, o => c.colors.filter(x => x.brand === o).length) + '</div>' +
+      '<div class="cside-r"><div class="cr-top">' + search + sort + '</div><div class="swgrid">' + cards + '</div>' + (list.length > UI.shown ? '<div class="more"><button data-act="more">Load More</button></div>' : '') + '</div></div>';
+  }
+  const sec = {
+    measure(c) {
+      const cfg = c.cfg, s = cfg.shapes[cfg.active], d = SHAPE_DEFS[s.type], r = calc(cfg, c.colors), err = shapeError(s);
+      const tabs = cfg.shapes.map((x, i) => '<button class="tab' + (i === cfg.active ? ' on' : '') + '" data-act="tab" data-i="' + i + '">Shape ' + (i + 1) + '</button>').join('') + (cfg.shapes.length < 3 ? '<button class="tab add" data-act="addshape">' + (c.db ? 'Add A Shape' : '+ Add a shape') + '</button>' : '');
+      const tiles = Object.keys(SHAPE_DEFS).map(k => '<button class="tile' + (s.type === k ? ' on' : '') + '" data-act="shapetype" data-t="' + k + '" aria-pressed="' + (s.type === k) + '"><img src="' + A(SHAPE_DEFS[k].img) + '" alt=""><span>' + SHAPE_DEFS[k].label + '</span></button>').join('');
+      const bat = s.type === 'bat';
+      const rows = 'ABCD'.split('').map((L, i) => {
+        const has = i < d.sides.length;
+        return '<div class="mrow"><div class="ml"><b>' + L + '</b> ' + (has ? '<label for="dim' + i + '">Length (in.)</label><input id="dim' + i + '" class="dim" inputmode="numeric" data-dim="' + i + '" value="' + s.dims[i] + '">' : '<span>No length needed.</span>') + '</div><div class="mc"><label class="cb"><input type="checkbox" data-act="wall" data-i="' + i + '" ' + (s.wall[i] ? 'checked' : '') + '><span></span>Side against wall</label><label class="cb"><input type="checkbox" data-act="splash" data-i="' + i + '" ' + (s.splash[i] ? 'checked' : '') + '><span></span>Add same-material backsplash</label>' + bshField(s, i) + '</div></div>';
+      }).join('');
+      const changed = JSON.stringify(s.dims) !== JSON.stringify(newShape(s.type).dims) || s.rot % 4 !== 0;
+      const over = r.over ? '<div class="banner info" id="overbanner"><span class="ico-i">i</span><span>' + (c.db ? 'Shape ' + (r.st.findIndex(x => x.oversized) + 1) + ' is an oversized piece so an oversized piece charge may be required. This will be determined after template appointment, based on access, install restrictions, and slab size. The charge will be added for now and will be refunded if not needed.' : 'This design contains an oversized piece. An oversized piece charge has been added to the total price. For more information, including details on how to avoid this charge by using seams <a href="#" data-act="seams">Click Here.</a>') + '</span></div>' : '';
+      const overOpts = c.db && r.over ? '<div class="oc"><div class="oc-t">Oversized Charge Options:</div><div class="oc-row"><button class="oc-card' + (cfg.oversized ? ' on' : '') + '" data-act="over" data-v="1"><b>Oversized Charge</b></button><button class="oc-card' + (!cfg.oversized ? ' on' : '') + '" data-act="over" data-v="0"><b>No Oversized Charge</b></button></div><i>+$250</i></div>' : '';
+      return '<div class="sec-h"><h2>Enter Measurements</h2><a href="#" class="how" data-act="howto">' + info + ' How to Measure</a></div>' +
+        '<div class="tabs">' + tabs + '</div><div class="mbox' + (bat ? ' bat' : '') + '"><div class="m-l"><h3>Select a Shape</h3><div class="tiles">' + tiles + '</div><h3>Enter Measurements</h3>' +
+        (bat ? batRows(s) : '<p class="ai"><span aria-hidden="true">&#9998;</span> No tape measure? Use our AI tool to get a general measurement.</p><button class="gen" data-act="gen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Generate Measurements</button>' + rows) + '</div>' +
+        '<div class="m-r"><div class="tools"><button class="tb" data-act="rot" data-d="-1">Rotate Left</button><button class="tb" data-act="rot" data-d="1">Rotate Right</button><button class="tb" data-act="reset" ' + (changed ? '' : 'disabled') + '>Reset</button><button class="tb" data-act="del" ' + (cfg.shapes.length > 1 ? '' : 'disabled') + '>Delete</button></div>' +
+        '<div class="draw" id="draw">' + (err ? '<p class="err" role="alert">' + err + '</p>' : '') + shapeSVG(s, r.col, 520, 300) + '</div>' + (UI.note ? '<div class="note-chip"><span class="ico-i">i</span> This is a visual representation; veining and patterns are subject to variation. <button data-act="hidenote" aria-label="Dismiss">&times;</button></div>' : '') + '</div></div>' + over + overOpts;
+    },
+    surface(c) { return '<h2>' + (c.db ? 'Change Surface Material' : 'Surface Material') + '</h2><p><b>Interested in a different surface material?</b> <a href="#" data-act="compare">Click here to compare materials!</a> We\'ll save your measurements so you can focus on selecting the perfect countertop tailored to your design and budget.</p>'; },
+    color(c) {
+      const list = filtered(c), cur = COLORS_BY(c.colors)(c.cfg.color);
+      const fam = ['', 'Beige', 'Black', 'Brown', 'Gray', 'White'];
+      if (UI.side) { const sc = list.slice(0, UI.shown).map(x => swatch(x, c.cfg, c)).join('') || '<p class="empty">No colors match your search. <a href="#" data-act="clearq">Clear search</a></p>'; return sideColor(c, list, cur, sc); }
+      const cards = list.slice(0, UI.shown).map(x => swatch(x, c.cfg, c)).join('') || '<p class="empty">No colors match your search. <a href="#" data-act="clearq">Clear search</a></p>';
+      if (!c.db) return '<h2>Color</h2><p>Select the color of your countertop.</p><div class="cnew"><div class="cn-l"><label class="srch"><input id="cq" placeholder="Search Color" value="' + esc(UI.q) + '" aria-label="Search color">' + (UI.q ? srchX : srchIco) + '</label><label class="selb fam"><select id="cf" aria-label="Color family">' + fam.map(f => '<option value="' + f + '"' + (UI.family === f ? ' selected' : '') + '>' + (f || 'Color Family') + '</option>').join('') + '</select></label></div><div class="cn-r"><div class="cn-t"><div class="sel-line">Your Selection: <b>' + esc(cur.name) + '</b></div><label class="selb sortb"><span>Sort By:</span><select id="cs" aria-label="Sort by">' + [['top', 'Top Sellers'], ['low', 'Price: Low to High'], ['high', 'Price: High to Low'], ['name', 'Name: A to Z']].map(o => '<option value="' + o[0] + '"' + (UI.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div><div class="swgrid">' + cards + '</div>' + (list.length > UI.shown ? '<div class="more"><button data-act="more">Load More</button></div>' : '') + '</div></div>';
+      return '<h2>Color</h2><p>' + (c.db ? 'Select the color of your countertop. Order a minimum of 25 sq. ft. to receive promo pricing on applicable colors.' : 'Select the color of your countertop.') + '</p>' +
+        '<div class="ctl"><div class="cl"><div class="sel-line">Your Selection: <b>' + esc(cur.name) + '</b></div><label class="srch"><input id="cq" placeholder="' + (c.db ? 'Search by Color Name' : 'Search Color') + '" value="' + esc(UI.q) + '" aria-label="Search color">' + (UI.q ? srchX : srchIco) + '</label>' +
+        '<label class="selb fam"><select id="cf" aria-label="Color family">' + fam.map(f => '<option value="' + f + '"' + (UI.family === f ? ' selected' : '') + '>' + (f || 'Color Family') + '</option>').join('') + '</select></label></div>' +
+        '<label class="selb sortb"><span>Sort By' + (c.db ? '' : ':') + '</span><select id="cs" aria-label="Sort by">' + [['top', c.db ? 'Featured' : 'Top Sellers'], ['low', 'Price: Low to High'], ['high', 'Price: High to Low'], ['name', 'Name: A to Z']].map(o => '<option value="' + o[0] + '"' + (UI.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label></div>' +
+        '<button class="sf-btn" data-act="sortfilter">Sort &amp; Filter</button><div class="swgrid">' + cards + '</div>' +
+        (list.length > UI.shown ? '<div class="more"><button data-act="more">Load More' + (c.db ? ' Colors' : '') + '</button></div>' : '');
+    },
+    thick() { return '<h2>Surface Thickness <a href="#" class="det" data-act="det">' + info + ' See details</a></h2><p>Select a Surface Thickness</p>' + radio(true, 'thick', '3 cm'); },
+    edges(c) { return '<h2>Edges &amp; Corners</h2><p>Edge Style</p><div class="cards edge">' + EDGES.map(e => '<button class="card' + (c.cfg.edge === e[1] ? ' on' : '') + '" data-act="edge" data-v="' + e[1] + '" aria-pressed="' + (c.cfg.edge === e[1]) + '"><img src="' + A('edge-' + e[1]) + '" alt=""><span>' + e[0] + '</span></button>').join('') + '</div>'; },
+    corners(c) {
+      const t = [['Up to 3/4"', ''], ['Between 3/4" and 18"', '+$60.00 each'], ['Between 18" and 42"', '+$135.00 each']];
+      return '<h2>Corner Roundness <a href="#" class="det" data-act="det">' + info + ' See details</a></h2><p>Choose how round you\'d like your exterior corners. Your countertop design supports up to ' + (c.cfg.shapes.some(x => x.type === 'bat') ? 6 : 4) + ' finished corners.</p><div class="cards cut">' + t.map((x, i) => '<div class="card static"><img src="' + A('corner-r' + (i + 1)) + '" alt=""><div class="ct">Radius: <b>' + x[0] + '</b></div><div class="cs"><i>' + x[1] + '</i></div>' + stepper('corner', i, c.cfg.corners[i]) + '</div>').join('') + '</div>';
+    },
+    sinks(c) {
+      const cfg = cx(c.cfg);
+      return '<h2>Sinks</h2><p>Do you need sinks in your countertop?</p>' + rad2('sink-yn', !cfg.sink, 'sink0', null, 'No Sink') + rad2('sink-yn', !!cfg.sink, 'sink1', null, 'Yes') +
+        (cfg.sink ? '<p class="q2 mt">How many sinks does this countertop need? You can add up to five.</p>' + stepper('sink', 0, cfg.sink) + Array.from({ length: cfg.sink }, (_, i) => sinkBlock(c, i)).join('') : '');
+    },
+    plumb(c) {
+      const cfg = cx(c.cfg), q = cfg.connQty;
+      const g = (k, qs) => '<p class="q2">' + qs + '</p>' + rad2('pl-' + k, cfg[k] === 'diy', 'pl-' + k + '-diy', null, 'DIY', '', detL) + rad2('pl-' + k, cfg[k] === 'pro', 'pl-' + k + '-pro', null, 'Home Depot Professional Service', k === 'plumbDisc' ? '+$155 / sink' : 'Starting at $375 / sink', detL);
+      let h = '<h2>Plumbing Services</h2><p>Select the connection option for your plumbing fixture at your in-home appointment.</p>' + g('plumbDisc', 'Who will disconnect existing plumbing fixtures?');
+      if (cfg.plumbDisc === 'pro') h += '<p class="q2 mt">How many sinks need disconnection of existing plumbing fixtures?</p>' + stepper('disc', 0, Math.min(cfg.discQty, Math.max(1, cfg.sink)));
+      h += g('plumbConn', 'Who will connect new plumbing fixtures to your existing pipes?');
+      if (cfg.plumbConn === 'pro') {
+        h += '<p class="q2 mt">How many sinks need connection of new plumbing fixtures?</p>' + stepper('conn', 0, Math.min(q, Math.max(1, cfg.sink)));
+        for (let j = 0; j < Math.min(q, Math.max(1, cfg.sink)); j++) h += '<h3 class="sk-h sm">Sink ' + (j + 1) + '</h3><p class="q2">How many new fixtures need to be connected in Sink ' + (j + 1) + '? Can include faucets, dishwashers, garbage disposals. Up to ' + FIX_INCL + ' fixtures are included at base price. Each additional, $' + FIX_EXTRA + '.</p>' + stepper('fix', j, cfg.fix[j]);
+      }
+      return h;
+    },
+    cut(c) {
+      const t = [['Cooktop Cutout', 'cut-cooktop', '1 INCLUDED FREE', '+$120.00 each'], ['Faucet Cutout', 'cut-faucet', '4 INCLUDED FREE', '+$20.00 each'], ['Outlet Cutout', 'cut-outlet', '', '+$25.00 each']];
+      return '<h2>Cutouts</h2><p>How many of each cutout type do you need in this countertop?</p><div class="cards cut">' + t.map((x, i) => '<div class="card static"><img src="' + A(x[1]) + '" alt=""><div class="ct">' + x[0] + '</div><div class="cs">' + (x[2] ? x[2] + '<br>' : '') + '<i>' + x[3] + '</i></div>' + stepper('cut', i, c.cfg.cutouts[i]) + '</div>').join('') + '</div>';
+    },
+    removal(c) {
+      const cfg = cx(c.cfg), r = calc(cfg, c.colors), sq = cfg.rmSq == null ? r.sqft : cfg.rmSq;
+      let h = '<h2>Removal Options</h2><p class="q2 first">Who will remove existing countertop and backsplash?</p>' + rad2('rm', cfg.removal === 'diy', 'rm-diy', null, 'DIY', '', detL) + rad2('rm', cfg.removal === 'pro', 'rm-pro', null, 'Home Depot Professional Service', 'Starting at $9 / sq. ft.', detL);
+      if (cfg.removal === 'pro') {
+        h += '<p class="q2 lg">What material is your existing countertop?</p>' + rmSel('rmmat', cfg.rmMat) +
+          '<p class="q2">Confirm your existing countertop square footage. We’ve pre-populated below based on your measurements above.</p><label class="rml" for="rmsq">Countertop Sq. Ft.</label><div class="rmr"><input id="rmsq" class="rmin" inputmode="decimal" value="' + sq + '"><span id="rmcalc">' + rmCalc(sq, cfg.rmMat) + '</span></div>' +
+          '<p class="q2">Do you have an existing backsplash to remove?</p>' + rad2('rm-bs', cfg.bsRm === 'yes', 'bsrm', { v: 'yes' }, 'Yes') + rad2('rm-bs', cfg.bsRm === 'no', 'bsrm', { v: 'no' }, 'No');
+        if (cfg.bsRm === 'yes') h += '<p class="q2 lg">What material is your existing backsplash?</p>' + rmSel('bsmat', cfg.bsMat) +
+          '<p class="q2">Confirm your existing backsplash square footage. We’ve pre-populated below based on your measurements above.</p><label class="rml" for="bssq">Backsplash Sq. Ft.</label><div class="rmr"><input id="bssq" class="rmin" inputmode="decimal" value="' + cfg.bsSq + '"><span id="bscalc">' + rmCalc(cfg.bsSq, cfg.bsMat) + '</span></div>';
+      }
+      return h;
+    }
+  };
+  function panel(c) {
+    const r = calc(c.cfg, c.colors), cfg = c.cfg;
+    const btn = '<button class="primary" data-act="primary">' + (c.db ? 'Add To Design' : 'Update My Countertop') + '</button>';
+    const rows = specRows(cfg, r).map(x => '<div class="pr"><span>' + esc(x[0]).replace(/^ {2}/, '&nbsp;&nbsp;') + '</span><b>' + esc(x[1]) + '</b></div>').join('');
+    const price = c.db ? '<div class="pp"><span class="sb"><img src="' + A('badge') + '" alt="Special Buy"></span><div><s>' + money(r.was) + '</s><div class="big">' + money(r.total) + '</div><div class="sv">Save ' + money(r.save) + ' (' + r.pct + '%)</div></div>' + btn + '</div>' :
+      '<div class="pp"><span class="sb"><img src="' + A('badge') + '" alt="Special Buy"></span><span class="big">$' + Math.floor(r.total).toLocaleString('en-US') + '<sup>' + r.total.toFixed(2).split('.')[1] + '</sup></span><span class="pw"><s>' + money(r.was) + '</s><span class="sv">Save ' + money(r.save) + ' (' + r.pct + '%)</span></span></div><div class="incl">Includes Delivery and Installation</div><div class="fin"><img src="' + A('cc-icon') + '" alt=""><span><b>' + money(Math.floor(r.total / 12)) + '</b> /mo* suggested payments with 12 months* financing <a href="#" data-act="credit">Apply Now</a></span></div>' + btn;
+    return '<img class="hero" src="' + A('panel-kitchen') + '" alt="Granite kitchen countertop"><div class="pn">Custom Granite Countertop</div>' + (r.valid ? price : '<p class="err">Fix the measurements to see your price.</p>') + '<div class="prs">' + rows + '</div>';
+  }
+  function qv(c, id) {
+    const col = COLORS_BY(c.colors)(id), sel = c.cfg.color === col.id, added = c.cfg.sample.includes(col.id);
+    const brand = UI.side ? col.brand : (c.db ? 'Stonemark Granite' : 'Natural Stone');
+    const dol = Math.floor(col.price + 1e-9), cts = String(Math.round((col.price - dol) * 100)).padStart(2, '0');
+    const chev = d => '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+    return '<div class="qv2"><button class="qx" data-act="closemodal" aria-label="Close"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+      '<h2 class="qv-t">' + esc(col.name) + '</h2><p class="qv-s">' + esc(brand) + '</p>' +
+      '<div class="qv2-g"><div class="qv2-l"><div class="qv-at"><div><h3>Color Family</h3><p>' + esc(col.family) + '</p></div><div><h3>Countertop Finish</h3><p>Polished</p></div><div><h3>Material</h3><p>Granite</p></div></div>' +
+      '<div class="qv-pr">' + (col.was ? '<span class="qv-sb"><i>SPECIAL</i><b>BUY</b></span><s class="qv-was">' + money(col.was) + '</s>' : '') + '<div class="qv-now"><sup>$</sup>' + dol + '<sup>' + cts + '</sup><span>/sq. ft.</span></div>' + (col.was ? '<div class="qv-sv">Save ' + money(col.was - col.price) + ' (' + Math.round((col.was - col.price) / col.was * 100) + '%)</div>' : '') + '</div>' +
+      '</div>' +
+      '<div class="qv2-r"><div class="qv-im"><img id="qvimg" src="' + A(col.img) + '" alt="' + esc(col.name) + ' granite swatch"></div><div class="qv-pg"><button data-act="qvpg" data-d="-1" aria-label="Previous image">' + chev('M15 5l-7 7 7 7') + '</button><span id="qvn">1/4</span><button data-act="qvpg" data-d="1" aria-label="Next image">' + chev('M9 5l7 7-7 7') + '</button></div></div></div></div>';
+  }
+  const bindState = {};
+  function mount(root, ctx, names) {
+    names = names || SECS; bindState.ctx = ctx;
+    root.innerHTML = '<div class="conf-sections">' + names.map(n => '<section class="csec" id="sec-' + n + '" data-sec="' + n + '"></section>').join('') + '</div>';
+    upd(names);
+    if (!root.__bound) { root.__bound = true; root.addEventListener('click', onClick); root.addEventListener('input', onInput); root.addEventListener('change', onChange); root.addEventListener('focusin', onFocus); root.addEventListener('focusout', onFocus); }
+  }
+  function upd(names) { const c = bindState.ctx; names.forEach(n => { const el = document.getElementById('sec-' + n); if (el) el.innerHTML = sec[n](c); }); }
+  function drawNow() { const c = bindState.ctx, cfg = c.cfg, el = $('#draw'); if (!el) return; const s = cfg.shapes[cfg.active], r = calc(cfg, c.colors), err = shapeError(s); el.innerHTML = (err ? '<p class="err" role="alert">' + err + '</p>' : '') + shapeSVG(s, r.col, 520, 300); }
+  function onFocus(e) { const t = e.target; if (!t || !t.dataset || t.dataset.dim === undefined) return; const c = bindState.ctx, s = c.cfg.shapes[c.cfg.active]; BAT_FOCUS = e.type === 'focusin' ? 'ABCDEF'[+t.dataset.dim] : ''; drawNow(); }
+  function live() { const c = bindState.ctx; c.res(); const el = $('#draw'); const cfg = c.cfg; if (el) { const s = cfg.shapes[cfg.active], r = calc(cfg, c.colors), err = shapeError(s); el.innerHTML = (err ? '<p class="err" role="alert">' + err + '</p>' : '') + shapeSVG(s, r.col, 520, 300); } upd(['measure'].filter(() => false)); const b = $('#overbanner'); const r = calc(cfg, c.colors); if (!!b !== r.over) upd(['measure']); }
+  function onInput(e) {
+    const c = bindState.ctx, t = e.target;
+    if (t.id === 'rmsq' || t.id === 'bssq') { const cfg = cx(c.cfg), v = Number(String(t.value).replace(/[^0-9.]/g, '')) || 0; if (t.id === 'rmsq') { cfg.rmSq = v; const o = $('#rmcalc'); if (o) o.innerHTML = rmCalc(v, cfg.rmMat); } else { cfg.bsSq = v; const o = $('#bscalc'); if (o) o.innerHTML = rmCalc(v, cfg.bsMat); } c.res(); return; }
+    if (t.dataset.bsh !== undefined) { const s = c.cfg.shapes[c.cfg.active]; s.bsh = s.bsh || [4, 4, 4, 4, 4, 4]; s.bsh[+t.dataset.bsh] = Number(t.value.replace(/[^0-9.]/g, '')) || 0; live(); return; }
+    if (t.dataset.dim !== undefined) { const s = c.cfg.shapes[c.cfg.active]; s.dims[+t.dataset.dim] = Number(t.value.replace(/[^0-9.]/g, '')) || 0; live(); const rs = $('[data-act="reset"]'); if (rs) rs.disabled = false; }
+    else if (t.id === 'cq') { UI.q = t.value; UI.shown = 12; upd(['color']); const i = $('#cq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  }
+  function onChange(e) {
+    const t = e.target;
+    if (t.id === 'rmmat' || t.id === 'bsmat') { const cfg = cx(bindState.ctx.cfg); cfg[t.id === 'rmmat' ? 'rmMat' : 'bsMat'] = t.value; upd(['removal']); bindState.ctx.res(); return; }
+    if (t.id === 'cs') { UI.sort = t.value; upd(['color']); }
+    else if (t.id === 'cf') { UI.family = t.value; UI.shown = 12; upd(['color']); }
+    else if (t.id === 'sf-sort') { UI.sort = t.value; }
+  }
+  function onClick(e) {
+    const el = e.target.closest('[data-act]'); if (!el) return;
+    const c = bindState.ctx, cfg = c.cfg, act = el.dataset.act, s = cfg.shapes[cfg.active];
+    if (el.tagName === 'A') e.preventDefault();
+    const total = () => cfg.corners.reduce((a, b) => a + b, 0);
+    const cap = () => cfg.shapes.some(x => x.type === 'bat') ? 6 : 4;
+    switch (act) {
+      case 'tab': cfg.active = +el.dataset.i; upd(['measure']); c.res(); break;
+      case 'addshape': cfg.shapes.push(newShape('rect', cfg.shapes.length + 1)); cfg.active = cfg.shapes.length - 1; upd(['measure']); c.res(); break;
+      case 'shapetype': { BAT_FOCUS = ''; const n = s.n; cfg.shapes[cfg.active] = newShape(el.dataset.t, n); upd(['measure']); c.res(); break; }
+      case 'wall': s.wall[+el.dataset.i] = el.checked; break;
+      case 'splash': s.splash[+el.dataset.i] = el.checked; upd(['measure']); c.res(); break;
+      case 'rot': s.rot += +el.dataset.d; upd(['measure']); break;
+      case 'reset': { const n = s.n; cfg.shapes[cfg.active] = newShape(s.type, n); upd(['measure']); c.res(); break; }
+      case 'del': if (cfg.shapes.length > 1) { cfg.shapes.splice(cfg.active, 1); cfg.shapes.forEach((x, i) => x.n = i + 1); cfg.active = 0; upd(['measure']); c.res(); } break;
+      case 'hidenote': UI.note = false; upd(['measure']); break;
+      case 'pickcolor': cfg.color = el.dataset.id; upd(['color', 'measure']); c.res(); break;
+      case 'qv': c.modal(qv(c, el.dataset.id), 'qv'); break;
+      case 'qvpg': { const n = ((+(el.closest('.qv2').dataset.pg || 0) + (+el.dataset.d) + 4) % 4); el.closest('.qv2').dataset.pg = n; const im = $('#qvimg'); const T = [['1','50% 50%'],['1.7','20% 25%'],['1.7','85% 30%'],['1.7','55% 90%']][n]; im.style.transform = 'scale(' + T[0] + ')'; im.style.transformOrigin = T[1]; $('#qvn').textContent = (n + 1) + '/4'; break; }
+      case 'qvselect': cfg.color = el.dataset.id; upd(['color', 'measure']); c.res(); c.close(); toast('Color selected: ' + COLORS_BY(c.colors)(cfg.color).name); break;
+      case 'qvsample': { const i = cfg.sample.indexOf(el.dataset.id); if (i < 0) cfg.sample.push(el.dataset.id); else cfg.sample.splice(i, 1); c.modal(qv(c, el.dataset.id), 'qv'); break; }
+      case 'closemodal': c.close(); break;
+      case 'ftoggle': { const k = el.dataset.k; UI.open[k] = !UI.open[k]; upd(['color']); const b = document.querySelector('.facc-h[data-k="' + k + '"]'); if (b) b.focus(); break; }
+      case 'fcheck': { const k = el.dataset.k, v = el.dataset.v, arr = UI[{ fam: 'sfam', vein: 'svein', brand: 'sbrand' }[k]], i = arr.indexOf(v); if (i < 0) arr.push(v); else arr.splice(i, 1); UI.shown = 12; upd(['color']); const n = Array.from(document.querySelectorAll('input[data-act="fcheck"]')).find(x => x.dataset.k === k && x.dataset.v === v); if (n) n.focus(); break; }
+      case 'more': UI.shown += 12; upd(['color']); break;
+      case 'clearq': UI.q = ''; UI.family = ''; UI.sfam = []; UI.svein = []; UI.sbrand = []; upd(['color']); break;
+      case 'edge': cfg.edge = el.dataset.v; upd(['edges']); c.res(); break;
+      case 'step': {
+        const k = el.dataset.k, i = +el.dataset.i, d = +el.dataset.d;
+        if (k === 'corner') { const v = cfg.corners[i] + d; if (v >= 0 && (d < 0 || total() < cap())) cfg.corners[i] = v; else if (d > 0) toast('Your design supports up to ' + cap() + ' finished corners.'); upd(['corners']); }
+        else if (k === 'cut') { const v = cfg.cutouts[i] + d; if (v >= 0 && v <= 9) cfg.cutouts[i] = v; upd(['cut']); }
+        else if (k === 'sink') { cx(cfg); cfg.sink = Math.max(1, Math.min(5, cfg.sink + d)); cx(cfg); upd(['sinks', 'plumb']); }
+        else if (k === 'sinkq') { const dd = cfg.sinkDet[i]; dd.qty = Math.max(1, Math.min(9, dd.qty + d)); upd(['sinks']); }
+        else if (k === 'disc') { cx(cfg); cfg.discQty = Math.max(1, Math.min(Math.max(1, cfg.sink), cfg.discQty + d)); upd(['plumb']); }
+        else if (k === 'conn') { cx(cfg); cfg.connQty = Math.max(1, Math.min(Math.max(1, cfg.sink), cfg.connQty + d)); cx(cfg); upd(['plumb']); }
+        else if (k === 'fix') { cx(cfg); cfg.fix[i] = Math.max(1, Math.min(9, cfg.fix[i] + d)); upd(['plumb']); }
+        c.res(); break;
+      }
+      case 'sink0': cfg.sink = 0; upd(['sinks', 'plumb']); c.res(); break;
+      case 'sink1': if (!cfg.sink) cfg.sink = 1; cx(cfg); upd(['sinks', 'plumb']); c.res(); break;
+      case 'sinksrc': { cx(cfg); const d = cfg.sinkDet[+el.dataset.i]; d.src = el.dataset.v; if (d.src === 'now' && !d.prod) d.prod = SINK_PRODS[0][0]; if (d.src === 'later' && !d.type) d.type = 'dropin'; upd(['sinks']); c.res(); break; }
+      case 'sinkprod': { cx(cfg); const d = cfg.sinkDet[+el.dataset.i]; if (d.prod !== el.dataset.v) { d.prod = el.dataset.v; d.qty = 1; } upd(['sinks']); c.res(); break; }
+      case 'sinkpg': { const i = +el.dataset.i, pages = Math.ceil(SINK_PRODS.length / SK_PER); UI.spg[i] = Math.max(0, Math.min(pages - 1, (UI.spg[i] || 0) + +el.dataset.d)); upd(['sinks']); break; }
+      case 'sinktype': { cx(cfg); cfg.sinkDet[+el.dataset.i].type = el.dataset.v; upd(['sinks']); c.res(); break; }
+      case 'bsrm': cfg.bsRm = el.dataset.v; upd(['removal']); c.res(); break;
+      case 'pl-plumbDisc-diy': cfg.plumbDisc = 'diy'; upd(['plumb']); c.res(); break;
+      case 'pl-plumbDisc-pro': cfg.plumbDisc = 'pro'; upd(['plumb']); c.res(); break;
+      case 'pl-plumbConn-diy': cfg.plumbConn = 'diy'; upd(['plumb']); c.res(); break;
+      case 'pl-plumbConn-pro': cfg.plumbConn = 'pro'; upd(['plumb']); c.res(); break;
+      case 'rm-diy': cfg.removal = 'diy'; upd(['removal']); c.res(); break;
+      case 'rm-pro': cfg.removal = 'pro'; cx(cfg); upd(['removal']); c.res(); break;
+      case 'over': cfg.oversized = el.dataset.v === '1'; upd(['measure']); c.res(); break;
+      case 'primary': c.onPrimary(); break;
+      case 'howto': c.howto(s.type === 'bat' ? 'Batwing' : undefined); break;
+      case 'howd': c.howto('Batwing'); break;
+      case 'gen': c.gen(); break;
+      case 'sortfilter': c.sortfilter && c.sortfilter(); break;
+      case 'credit': c.credit && c.credit(); break;
+      case 'compare': toast('Material comparison is outside this prototype.'); break;
+      case 'seams': toast('Seam guidance is outside this prototype.'); break;
+      case 'det': toast('Details are outside this prototype.'); break;
+    }
+  }
+  return { mount, upd, panel, qv, UI, sec, SECS, handle: onClick };
+})();
+
+/* dotcom prototype: PIP -> configurator -> Pirate Cart (+ email) */
+const S = restore('hd-dot-bw-v1') || {};
+if (!S.cfg || !S.cfg.shapes) { S.cfg = newConfig(DOT_COLORS); S.sent = false; S.removed = false; S.promo = ''; }
+const save = () => persist('hd-dot-bw-v1', S);
+const root = document.getElementById('app'), modalEl = document.getElementById('modal');
+const MOBILE_FORCED = window.__MOBILE__;
+let route = 'pip', galleryIdx = 0;
+const STORES = [{ name: 'Mckinney #0528', addr: '1515 N Central Expy', city: 'Mckinney, TX 75070', zip: '75070' }, { name: 'Sample store B', addr: '100 Main St', city: 'Plano, TX 75024', zip: '75024' }, { name: 'Sample store C', addr: '200 Commerce Dr', city: 'Frisco, TX 75034', zip: '75034' }];
+const R = () => calc(S.cfg, DOT_COLORS);
+
+/* ---------- layout chrome ---------- */
+const ico = {
+  search: '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>',
+  cart: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l2.5 11h11L21 6H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>',
+  user: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>',
+  tool: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h14v4H4zM11 9v11"/></svg>',
+  shop: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14l1 5H4zM6 9v11h12V9"/></svg>'
+};
+function header() {
+  const n = S.sent && !S.removed ? 1 : 0;
+  return '<div class="topstrip">BLACK FRIDAY DEALS Savings Happening Now. <b>SHOP NOW</b></div><header class="hdr"><div class="hdr-row"><a class="logo" href="#pip" aria-label="The Home Depot"><img src="' + A('logo') + '" alt="The Home Depot"></a><span class="loc"><b>' + esc(S.cfg.store.name.split(' ')[0]) + '</b> <em>10PM</em></span><label class="hsearch"><input placeholder="What can we help you find today?" aria-label="Search"><button aria-label="Search">' + ico.search + '</button></label><nav class="hicons"><span>' + ico.shop + 'Shop All</span><span>' + ico.grid + 'Services</span><span>' + ico.tool + 'DIY</span><span>' + ico.user + 'Me</span><a href="#cart" class="cartl">' + ico.cart + 'Cart' + (n ? '<i class="cnt">' + n + '</i>' : '') + '</a></nav></div><nav class="depts"><b>Departments &#9662;</b>' + ['Deals', 'Gifting', 'Appliances', 'Building Materials', 'Decor', 'Flooring', 'Hardware', 'Outdoors', 'Paint', 'Plumbing', 'Tools'].map(d => '<span>' + d + '</span>').join('') + '</nav></header>';
+}
+function footer() {
+  const cols = [['Support', ['Customer Service Center', 'Check Order Status', 'Pickup, Shipping & Delivery', 'Pay Your Credit Card', 'Order Cancellation', 'Return Policy', 'Refund Policy', 'Product Recalls']], ['Resources', ['Specials & Offers', 'Military Discount Benefit', 'DIY Projects & Ideas', 'Truck & Tool Rental', 'Installation & Services', 'Moving Supplies & Rentals', 'Protection Plans', 'Rebate Center']], ['About Us', ['Careers', 'Corporate Information', 'Digital Newsroom', 'Home Depot Foundation', 'Investor Relations', 'Government Customers', 'Suppliers & Providers', 'Affiliate Program']]];
+  return '<footer class="ftr"><div class="ftr-t"><b>How doers get more done&trade;</b><span>Need Help? Visit our <b>Customer Service Center</b></span></div><div class="ftr-g">' + cols.map(c => '<div><h4>' + c[0] + '</h4>' + c[1].map(l => '<a href="#" data-act="noop">' + l + '</a>').join('') + '</div>').join('') + '<div class="ftr-fin"><p>Special Financing Available everyday*</p><a href="#" data-act="credit">Pay &amp; Manage Your Card</a><a href="#" data-act="credit">Credit Offers</a><p>Get $5 off when you sign up for emails with savings and tips.</p><div class="em"><input placeholder="Enter Email Address" aria-label="Email address"><button data-act="noop">GO</button></div></div></div><p class="ftr-c">&copy; 2000-2026 Home Depot Product Authority, LLC. All Rights Reserved. Use of this site is subject to certain Terms Of Use.</p></footer>';
+}
+
+/* ---------- modals ---------- */
+function modal(html, kind) { modalEl.innerHTML = '<div class="mo ' + (kind || '') + '" data-act="mbg"><div class="mo-b" role="dialog" aria-modal="true">' + html + '</div></div>'; modalEl.hidden = false; const b = modalEl.querySelector('.mo-b'); b.focus && b.setAttribute('tabindex', '-1'); b.focus(); }
+function closeModal() { modalEl.hidden = true; modalEl.innerHTML = ''; clearTimeout(closeModal.t); }
+/* ---------- How to Measure drawer ---------- */
+const HM_GEO = {
+  rect: () => ({ p: [[0, 0], [100, 0], [100, 60], [0, 60]], e: { A: [0, 1], B: [3, 0] } }),
+  l: () => ({ p: [[0, 0], [100, 0], [100, 30], [30, 30], [30, 90], [0, 90]], e: { A: [1, 2], B: [0, 1], C: [5, 0], D: [4, 5] } }),
+  u: () => ({ p: [[0, 0], [100, 0], [100, 80], [70, 80], [70, 30], [30, 30], [30, 80], [0, 80]], e: { A: [4, 5], B: [1, 2], C: [0, 1], D: [7, 0], E: [6, 7], F: [5, 6] } }),
+  bat: () => { const d = SHAPE_DEFS.bat.sides.map(s => s[2]), c = d[2], dd = d[3]; return { p: batPoly(d), e: { A: [0, 1], B: [7, 0], C: [1, 2], D: 'mid', E: [2, 3], F: [3, 4] }, mid: [[c / 2, 0], [c / 2, dd]] }; }
+};
+const HM_OR = '#f2793a';
+function hmTape(x, y) { return '<g transform="translate(' + (x - 10).toFixed(1) + ',' + (y - 10).toFixed(1) + ')"><ellipse cx="10" cy="10" rx="9" ry="6.5" fill="#fff" stroke="' + HM_OR + '" stroke-width="1.7"/><ellipse cx="10" cy="9" rx="3.4" ry="2.3" fill="none" stroke="' + HM_OR + '" stroke-width="1.4"/><path d="M13 13.5l6 2.2" stroke="' + HM_OR + '" stroke-width="2.2" stroke-linecap="round"/></g>'; }
+function hmFig(type, L) {
+  const g = HM_GEO[type](), T = 9, sx = type === 'bat' ? 0.15 : 0.55, sy = type === 'bat' ? 0.78 : 0.4, tr = (x, y, k) => [(x + sx * y) * k, sy * y * k];
+  let pts = g.p.map(q => tr(q[0], q[1], 1));
+  const ex = a => [Math.min(...a), Math.max(...a)], [x0, x1] = ex(pts.map(q => q[0])), [y0, y1] = ex(pts.map(q => q[1]));
+  const k = Math.min(300 / (x1 - x0), (type === 'bat' ? 170 : 130) / (y1 - y0));
+  pts = g.p.map(q => tr(q[0], q[1], k));
+  const f = n => n.toFixed(1), pl = a => a.map(q => f(q[0]) + ',' + f(q[1])).join(' '), n = pts.length;
+  const cen = [pts.reduce((a, q) => a + q[0], 0) / n, pts.reduce((a, q) => a + q[1], 0) / n];
+  let s = '', quads = [], all = pts.slice();
+  for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; quads.push([[a, b, [b[0], b[1] + T], [a[0], a[1] + T]], (a[1] + b[1]) / 2]); all.push([a[0], a[1] + T]); }
+  quads.sort((u, v) => u[1] - v[1]).forEach(q => { s += '<polygon points="' + pl(q[0]) + '" fill="#b1b1b1" stroke="#5f5f5f" stroke-width="1" stroke-linejoin="round"/>'; });
+  s += '<polygon points="' + pl(pts) + '" fill="#c6c6c6" stroke="#5f5f5f" stroke-width="1.2" stroke-linejoin="round"/>';
+  let a, b, nx, ny, off = 18;
+  if (g.e[L] === 'mid') { a = tr(g.mid[0][0], g.mid[0][1], k); b = tr(g.mid[1][0], g.mid[1][1], k); nx = 1; ny = 0; off = 0; }
+  else { const [i, j] = g.e[L]; a = pts[i]; b = pts[j]; const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; nx = dy / l; ny = -dx / l; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if ((mx - cen[0]) * nx + (my - cen[1]) * ny < 0) { nx = -nx; ny = -ny; } }
+  const A2 = [a[0] + nx * off, a[1] + ny * off], B2 = [b[0] + nx * off, b[1] + ny * off], M = [(A2[0] + B2[0]) / 2 + nx * 22, (A2[1] + B2[1]) / 2 + ny * 22 + 5];
+  s += '<line x1="' + f(A2[0]) + '" y1="' + f(A2[1]) + '" x2="' + f(B2[0]) + '" y2="' + f(B2[1]) + '" stroke="' + HM_OR + '" stroke-width="1.5" stroke-dasharray="3 3"/>' + hmTape(A2[0], A2[1]);
+  s += '<text x="' + f(g.e[L] === 'mid' ? M[0] + 6 : M[0]) + '" y="' + f(M[1]) + '" text-anchor="middle" font-size="15" fill="#222" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">Side ' + L + '</text>';
+  all.push(A2, B2, [M[0] - 34, M[1] - 14], [M[0] + 34, M[1] + 8]);
+  const [bx0, bx1] = ex(all.map(q => q[0])), [by0, by1] = ex(all.map(q => q[1])), P = 14;
+  return '<svg class="hmf" viewBox="' + f(bx0 - P) + ' ' + f(by0 - P) + ' ' + f(bx1 - bx0 + 2 * P) + ' ' + f(by1 - by0 + 2 * P) + '" role="img" aria-label="Side ' + L + ' highlighted on the countertop">' + s + '</svg>';
+}
+function hmIcon(k) {
+  let p;
+  if (k === 'rect') p = [[0, 6], [96, 6], [96, 56], [0, 56]];
+  else if (k === 'l') p = [[0, 0], [30, 0], [30, 44], [96, 44], [96, 66], [0, 66]];
+  else if (k === 'u') p = [[0, 0], [30, 0], [30, 36], [66, 36], [66, 0], [96, 0], [96, 66], [0, 66]];
+  else { const q = batPoly(SHAPE_DEFS.bat.sides.map(s => s[2])), xs = q.map(v => v[0]), ys = q.map(v => v[1]), mx = Math.min(...xs), my = Math.min(...ys), sc = Math.min(96 / (Math.max(...xs) - mx), 66 / (Math.max(...ys) - my)); p = q.map(v => [(v[0] - mx) * sc, (v[1] - my) * sc]); }
+  const ys2 = p.map(v => v[1]), h = Math.max(...ys2);
+  return '<svg viewBox="-2 -2 100 ' + (h + 4) + '" width="100" height="' + (h + 4) + '" aria-hidden="true"><polygon points="' + p.map(v => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ') + '" fill="#d9d9d9" stroke="#a5a5a5" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+}
+const HM_PHONE = '<svg viewBox="0 0 24 32" width="22" height="30" aria-hidden="true" style="flex:0 0 auto"><rect x="2" y="1.5" width="20" height="29" rx="3.5" fill="#fff" stroke="#222" stroke-width="2.4"/><rect x="3.2" y="2.7" width="17.6" height="20" fill="#555"/><circle cx="12" cy="27" r="1.7" fill="#222"/></svg>';
+const HM_TAPE = '<svg viewBox="0 0 48 32" width="56" height="38" aria-hidden="true" style="flex:0 0 auto"><ellipse cx="22" cy="14" rx="19" ry="11" fill="none" stroke="' + HM_OR + '" stroke-width="2.6"/><ellipse cx="22" cy="13" rx="10" ry="6" fill="none" stroke="' + HM_OR + '" stroke-width="2.4"/><ellipse cx="22" cy="12" rx="4" ry="2.4" fill="none" stroke="' + HM_OR + '" stroke-width="2.2"/><path d="M30 21l16 6v3H30z" fill="#fff" stroke="' + HM_OR + '" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const HM_TABS = [['rect', 'Rectangle', 'AB'], ['l', 'L Shape', 'ABCD'], ['u', 'U Shape', 'ABCDEF'], ['bat', 'Batwing', 'ABCDEF']];
+function hmBody(k) {
+  const t = HM_TABS.find(x => x[0] === k); if (!t) return '';
+  const txt = L => k === 'rect' ? 'Using a measuring tape, measure the ' + (L === 'A' ? 'longest' : 'shorter') + ' side of your rectangle countertop in INCHES. Enter this measurement as the Length of <b>Side ' + L + '</b>.'
+    : (k === 'bat' && L === 'D') ? 'Use a measuring tape to measure from the front edge to the back in the center of your countertop and enter that measurement as the length of <b>Side D</b>. This may be the same as your wing depths.'
+    : 'Use a measuring tape to measure the side labeled "Side ' + L + '" (shown here) in INCHES and enter that measurement as the length of <b>Side ' + L + '</b>.';
+  return '<div class="hm-need"><h4>What you will need:</h4><div class="hm-tp">' + HM_TAPE + '<span>Tape Measure</span></div></div>' +
+    t[2].split('').map((L, i) => '<div class="hm-s"><span class="hm-n">' + (i + 1) + '</span><div><p>' + txt(L) + '</p>' + hmFig(k, L) + '</div></div>').join('') +
+    '<p class="hm-h"><b>Need additional help measuring?</b><br><b>Our countertop specialists are here for you!</b></p><p class="hm-ph">' + HM_PHONE + '<span>Call <a href="#" data-act="det">888-469-8956</a> for Free Expert Help</span></p>';
+}
+function howTo(start) {
+  const k0 = start === 'Batwing' ? 'bat' : (HM_TABS.some(x => x[0] === start) ? start : '');
+  modal('<div class="hm-hd"><h3>How to Measure</h3><button class="x" data-act="closemodal" aria-label="Close">&times;</button></div><div class="hm-bd"><p class="hm-p">Select a shape below to see a step-by-step guide on how to easily measure your countertops.</p><div class="hm-t">' +
+    HM_TABS.map(x => '<button type="button" class="hm-tile' + (x[0] === k0 ? ' on' : '') + '" data-act="hmshape" data-k="' + x[0] + '" aria-pressed="' + (x[0] === k0) + '">' + hmIcon(x[0]) + '<span>' + x[1] + '</span></button>').join('') + '</div><div id="hm-body">' + hmBody(k0) + '</div></div>', 'drawer how');
+}
+const STORE_HRS = '<b>Mon-Sat:</b> 12:00am-4:00pm, <b>Sun:</b> 8:00am-8:00pm';
+const STORE_LIST = [
+  { name: 'White Rock #0550', mi: '0.99', addr: '11255 Garland Rd', city: 'Dallas, TX 75218', phone: '(214)328-1900' },
+  { name: 'Skillman #6804', mi: '3.3', addr: '6000 Skillman Street', city: 'Dallas, TX 75231', phone: '(214)750-5927' },
+  { name: 'Mesquite #6537', mi: '4.9', addr: '18855 Lyndon B Johnson Fwy', city: 'Mesquite, TX 75150', phone: '(972)682-6294' }
+];
+let STORE_PICK = 0;
+const STORE_CHEV = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#f96302" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px;margin-left:6px"><path d="M9 4l8 8-8 8"/></svg>';
+function editLocation() {
+  const cur = STORE_LIST.findIndex(s => s.name === S.cfg.store.name); STORE_PICK = cur < 0 ? 0 : cur;
+  modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>Edit Location</h3><p class="el-p">Enter your project’s installation ZIP code. Then, select your store for product availability.</p><div class="el-z"><input id="zipin" value="' + esc(S.cfg.zip) + '" inputmode="numeric" maxlength="5" aria-label="Installation ZIP code"><button type="button" class="el-up" data-act="updateloc">Update</button></div><p class="err" id="zerr" hidden>Enter a 5-digit ZIP code.</p><div class="el-c">' +
+    STORE_LIST.map((s, i) => '<button type="button" class="el-card' + (i === STORE_PICK ? ' on' : '') + '" data-act="storepick" data-i="' + i + '" aria-pressed="' + (i === STORE_PICK) + '"><b>' + s.name + '</b><span>' + s.addr + '<br>' + s.city + '</span></button>').join('') + '</div><a href="#" class="el-more" data-act="morestores">View More Stores</a>', 'store');
+}
+function storeModal() {
+  modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3 class="sm-h">Change Your Local Store</h3><div class="sm-z"><label for="szip">View Stores Near the ZIP code:</label><input id="szip" value="' + esc(S.cfg.zip) + '" inputmode="numeric" maxlength="5"><button type="button" class="sm-go" data-act="storesearch" aria-label="Search"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="6"/><path d="M10 14l-6 6"/></svg></button></div><div class="sm-n" id="smn">43 stores within 30 miles of ' + esc(S.cfg.zip) + '</div><div class="sm-l">' +
+    STORE_LIST.map((s, i) => '<div class="sm-i"><div><b>' + s.name + '</b> (' + s.mi + ' mi)<br>' + s.addr + '<br>' + s.city + ' <a href="#" class="sm-map" data-act="storemap">| View on Map' + STORE_CHEV + '</a><br>Phone: ' + s.phone + '<br>' + STORE_HRS + '</div><button type="button" class="sm-b" data-act="makestore" data-i="' + i + '">Make this your store</button></div>').join('') + '</div><div class="sm-f"><a href="#" data-act="storefinder">View Store Finder' + STORE_CHEV + '</a></div>', 'store');
+}
+function applyStore(idx, zip) {
+  const s = STORE_LIST[idx];
+  modal('<div class="loading"><div class="spin"></div><p>Updating location&hellip;</p></div>', 'sm');
+  closeModal.t = setTimeout(() => { S.cfg.zip = zip; S.cfg.store = { name: s.name, addr: s.addr, city: s.city }; save(); closeModal(); render(); toast('Location updated: ' + s.name); }, 1200);
+}
+function updateLoc() {
+  const z = $('#zipin').value.trim(); if (!/^\d{5}$/.test(z)) { $('#zerr').hidden = false; return; }
+  applyStore(STORE_PICK, z);
+}
+const GEN = { step: 0, img: null, w: 0, h: 0 };
+function gen() { GEN.step = 0; GEN.img = null; genRender(); }
+function genRender() {
+  const ex = ['hero-pitaya', 'thumb3', 'thumb2'];
+  let body;
+  if (GEN.step === 0) body = '<p>Take or upload a photo of your counter area. Our AI tool will estimate the length and depth. These numbers are a general estimate, so confirm them before you buy.</p><p class="q">Example photos</p><div class="exs">' + ex.map(e => '<button data-act="genpick" data-e="' + e + '"><img src="' + A(e) + '" alt="Example photo"></button>').join('') + '</div><label class="primary filebtn">Add Photo<input type="file" accept="image/*" id="genfile" hidden></label>';
+  else if (GEN.step === 1) body = '<img class="genprev" src="' + GEN.img + '" alt="Your photo"><div class="gbtns"><label class="ghostb filebtn">+ Add More Photos<input type="file" accept="image/*" id="genfile" hidden></label><button class="primary" data-act="gengo">Generate Measurements</button></div>';
+  else if (GEN.step === 2) body = '<div class="loading"><div class="spin"></div><p>Analyzing your photo&hellip;</p></div>';
+  else body = '<img class="genprev sm" src="' + GEN.img + '" alt="Your photo"><div class="gres"><div><span>A</span><b>' + GEN.w + ' in.</b></div><div><span>B</span><b>' + GEN.h + ' in.</b></div></div><p class="q">Estimated from your photo. This is a demo estimate, not a measurement.</p><button class="primary" data-act="genuse">Use These Measurements</button>';
+  modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>Generate Measurements</h3>' + body, 'sm');
+}
+function genFile(f) { if (!f) return; const r = new FileReader(); r.onload = () => { GEN.img = r.result; GEN.seed = f.size + f.name.length; GEN.step = 1; genRender(); }; r.readAsDataURL(f); }
+function genGo() {
+  GEN.step = 2; genRender();
+  closeModal.t = setTimeout(() => { const sd = GEN.seed || 7; GEN.w = 96 + sd % 49; GEN.h = 24 + sd % 5 * 2; GEN.step = 3; genRender(); }, 2000);
+}
+function credit() { modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>Special Financing Available</h3><div class="credit"><img src="' + A('cc-card') + '" alt=""><div><b>6 MONTHS EVERYDAY FINANCING* on purchases of $299 or more.</b><p class="legal">*With credit approval for qualifying purchases made on The Home Depot Consumer Credit Card. APR: 29.99%. Minimum interest charge: $2. See card agreement for details. Offer valid for consumer accounts in good standing; 6 months everyday credit offer is subject to change without notice.</p></div></div><button class="primary" data-act="closemodal">Close</button>', 'sm'); }
+function productDetails() { const r = R(); modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>Product Details</h3>' + specRows(S.cfg, r).map(x => '<div class="pr"><span>' + esc(x[0]).replace(/^ {2}/, '&nbsp;&nbsp;') + '</span><b>' + esc(x[1]) + '</b></div>').join('') + '<button class="primary" data-act="closemodal">Close</button>', 'sm'); }
+/* ---------- printable estimate (3 pages) ---------- */
+function ppGuides(s) {
+  const d = s.dims.map(Number), out = [];
+  if (s.type === 'bat') {
+    const [a, b, c, dd, e, f] = d, L = (u, v) => [-u * BAT_C + v * BAT_S, u * BAT_S + v * BAT_C], Rr = (u, v) => [c + u * BAT_C - v * BAT_S, u * BAT_S + v * BAT_C];
+    return [['a', L(a, 0), [0, 0]], ['b', L(a, 0), L(a, b)], ['c', [0, 0], [c, 0]], ['d', [c / 2, 0], [c / 2, dd], 1], ['e', [c, 0], Rr(e, 0)], ['f', Rr(e, 0), Rr(e, f)]];
+  }
+  const p = polygon(s), idx = s.type === 'rect' ? [0, 1] : (s.type === 'l' ? [0, 1, 2, 3] : [0, 1, 2, 3]);
+  const edges = s.type === 'rect' ? [0, 1, 2, 3] : (s.type === 'l' ? [0, 1, 4, 3] : [0, 1, 7, 6]);
+  idx.forEach(k => { const ei = edges[k]; out.push(['abcd'[k], p[ei], p[(ei + 1) % p.length]]); });
+  return out;
+}
+function ppShape(s, W, H) {
+  const err = shapeError(s), sh = err ? newShape(s.type) : s, rot = ((s.rot || 0) % 4 + 4) % 4;
+  const rt = ([x, y]) => { for (let q = 0; q < rot; q++) { const t = x; x = -y; y = t; } return [x, y]; };
+  let poly = polygon(sh).map(rt), gs = ppGuides(sh).map(g => [g[0], rt(g[1]), rt(g[2]), g[3]]);
+  const bat = sh.type === 'bat', sidx = bat ? [0, 2, 4] : null;
+  const pall = poly.concat(...gs.map(g => [g[1], g[2]]));
+  const minx = Math.min(...pall.map(q => q[0])), maxx = Math.max(...pall.map(q => q[0])), miny = Math.min(...pall.map(q => q[1])), maxy = Math.max(...pall.map(q => q[1]));
+  const PAD = 74, sc = Math.min((W - PAD * 2) / (maxx - minx || 1), (H - PAD * 2) / (maxy - miny || 1));
+  const X = x => PAD + (W - PAD * 2 - (maxx - minx) * sc) / 2 + (x - minx) * sc, Y = y => PAD + (H - PAD * 2 - (maxy - miny) * sc) / 2 + (y - miny) * sc;
+  const P = q => [X(q[0]), Y(q[1])], f = n => n.toFixed(1);
+  const pp = poly.map(P), cx = pp.reduce((n, q) => n + q[0], 0) / pp.length, cy = pp.reduce((n, q) => n + q[1], 0) / pp.length;
+  let svg = '<polygon points="' + pp.map(q => f(q[0]) + ',' + f(q[1])).join(' ') + '" fill="#d3d3d3"/>';
+  /* backsplash strips (letter -> polygon edge) */
+  const sp = [], edgeOf = bat ? { 0: 0, 2: 1, 4: 2 } : (sh.type === 'rect' ? { 0: 0, 1: 1, 2: 2, 3: 3 } : (sh.type === 'l' ? { 0: 0, 1: 1, 2: 4, 3: 3 } : { 0: 0, 1: 1, 2: 7, 3: 6 }));
+  const hasSp = {};
+  if (!err && s.splash) Object.keys(edgeOf).forEach(k => { if (s.splash[+k]) { const ei = edgeOf[k]; hasSp[ei] = true; const a = pp[ei], b = pp[(ei + 1) % pp.length]; sp.push([a, b]); } });
+  const out = (a, b) => { let nx = b[1] - a[1], ny = -(b[0] - a[0]); const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if ((mx - cx) * nx + (my - cy) * ny < 0) { nx = -nx; ny = -ny; } return [nx, ny]; };
+  const ST = 18, GAP = 3;
+  sp.forEach(([a, b]) => {
+    const [nx, ny] = out(a, b), q = [[a[0] + nx * GAP, a[1] + ny * GAP], [b[0] + nx * GAP, b[1] + ny * GAP], [b[0] + nx * (GAP + ST), b[1] + ny * (GAP + ST)], [a[0] + nx * (GAP + ST), a[1] + ny * (GAP + ST)]];
+    svg += '<polygon points="' + q.map(z => f(z[0]) + ',' + f(z[1])).join(' ') + '" fill="#fff" stroke="#d3d3d3" stroke-width="1"/>';
+    svg += '<line x1="' + f(a[0] + nx * GAP) + '" y1="' + f(a[1] + ny * GAP) + '" x2="' + f(b[0] + nx * GAP) + '" y2="' + f(b[1] + ny * GAP) + '" stroke="#000" stroke-width="4"/>';
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (len > 80) { const mx = (a[0] + b[0]) / 2 + nx * (GAP + ST / 2 + 1), my = (a[1] + b[1]) / 2 + ny * (GAP + ST / 2 + 1); const ang = Math.abs(nx) > Math.abs(ny) ? -90 : 0; svg += '<text transform="rotate(' + ang + ' ' + f(mx) + ' ' + f(my) + ')" x="' + f(mx) + '" y="' + f(my) + '" text-anchor="middle" dominant-baseline="central" font-size="10" fill="#555">Backsplash</text>'; }
+  });
+  /* guide lines + lowercase letters */
+  gs.forEach(g => {
+    const a = P(g[1]), b = P(g[2]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    if (g[3]) { svg += '<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '" stroke="#cfcfcf" stroke-width="1"/><text x="' + f(mx + 10) + '" y="' + f(my) + '" dominant-baseline="central" font-size="14" fill="#222" stroke="#d3d3d3" stroke-width="5" paint-order="stroke">d</text>'; return; }
+    const [nx, ny] = out(a, b), isSp = Object.keys(hasSp).some(ei => { const A = pp[+ei], B = pp[(+ei + 1) % pp.length]; return Math.hypot(A[0] - a[0], A[1] - a[1]) + Math.hypot(B[0] - b[0], B[1] - b[1]) < 1 || Math.hypot(A[0] - b[0], A[1] - b[1]) + Math.hypot(B[0] - a[0], B[1] - a[1]) < 1; });
+    const o = 14 + (isSp ? GAP + ST + 6 : 0);
+    const a2 = [a[0] + nx * o, a[1] + ny * o], b2 = [b[0] + nx * o, b[1] + ny * o], m2 = [mx + nx * o, my + ny * o];
+    const T = 7, tk = q => 'M' + f(q[0] - nx * T) + ' ' + f(q[1] - ny * T) + 'L' + f(q[0] + nx * T) + ' ' + f(q[1] + ny * T);
+    svg += '<path d="M' + f(a2[0]) + ' ' + f(a2[1]) + 'L' + f(b2[0]) + ' ' + f(b2[1]) + tk(a2) + tk(b2) + '" stroke="#d4d4d4" stroke-width="1" fill="none"/>';
+    svg += '<text x="' + f(m2[0]) + '" y="' + f(m2[1]) + '" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#222" stroke="#fff" stroke-width="7" paint-order="stroke">' + g[0] + '</text>';
+  });
+  const inP = (x, y) => { let c = false; for (let i = 0, j = pp.length - 1; i < pp.length; j = i++) { const A = pp[i], B = pp[j]; if ((A[1] > y) !== (B[1] > y) && x < (B[0] - A[0]) * (y - A[1]) / (B[1] - A[1]) + A[0]) c = !c; } return c; };
+  const dE = (x, y) => Math.min(...pp.map((A, i) => { const B = pp[(i + 1) % pp.length], dx = B[0] - A[0], dy = B[1] - A[1], t = Math.max(0, Math.min(1, ((x - A[0]) * dx + (y - A[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - A[0] - t * dx, y - A[1] - t * dy); }));
+  const ig = gs.filter(g => g[3]).map(g => [P(g[1]), P(g[2])]);
+  const dSeg = (x, y, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], t = Math.max(0, Math.min(1, ((x - A[0]) * dx + (y - A[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - A[0] - t * dx, y - A[1] - t * dy); };
+  const clr = (x, y) => ig.every(([A, B]) => dSeg(x, y, A, B) >= 36);
+  let lx = cx, ly = cy;
+  if (!inP(cx, cy) || dE(cx, cy) < 16 || !clr(cx, cy)) { let best = 1e9; for (let gx = 0; gx <= W; gx += 6) for (let gy = 0; gy <= H; gy += 6) if (inP(gx, gy) && dE(gx, gy) >= 20 && clr(gx, gy)) { const dd = Math.hypot(gx - cx, gy - cy) + (ig.some(([A]) => gx > A[0]) ? 1000 : 0); if (dd < best) { best = dd; lx = gx; ly = gy; } } }
+  svg += '<text x="' + f(lx) + '" y="' + f(ly) + '" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#222">Shape ' + (s.n || 1) + '</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">' + svg + '</svg>';
+}
+function printDoc() {
+  const cfg = S.cfg, r = R(), n = 3, fmt = new Date(), dp = String(fmt.getMonth() + 1).padStart(2, '0') + '/' + String(fmt.getDate()).padStart(2, '0') + '/' + fmt.getFullYear();
+  const foot = k => '<div class="pfoot"><span>Page ' + k + ' of ' + n + '<br>Design 1</span>' + (k === 1 ? '<span>Date Printed: ' + dp + '</span>' : '') + '</div>';
+  const edge = EDGES.find(e => e[1] === cfg.edge)[0], rm = r.sqft * PRICES.removalSqft, sk = cfg.sink || 0;
+  const qty = (q, amt) => q ? 'Qty: ' + q + ' | +' + money(amt) : 'None';
+  const left = [['Color', r.col.name], ['Sq. Ft. Price', money(r.col.price) + ' / sq. ft.'], ['Countertops Sq.ft.', r.sqft + ' sq. ft.']];
+  r.st.forEach((x, i) => left.push(['&nbsp;&nbsp;&nbsp;&nbsp;Shape ' + (i + 1), x.sqft + ' sq. ft.']));
+  left.push(['Total Linear Finished Edge', r.edge + ' ft.'], ['Thickness', '3 cm'], ['Edge Thickness', '3 cm'], ['Edge Style', edge]);
+  const right = [['Plumbing Disconnect', cfg.plumbDisc === 'pro' ? qty(r.ext.disc[0], r.ext.disc[1]) : 'None'], ['Plumbing Connect', cfg.plumbConn === 'pro' ? qty(r.ext.conn[0], r.ext.conn[1]) : 'None'], ['Pro Removal & Haul Away', cfg.removal === 'pro' ? qty(1, r.ext.rm[1] + r.ext.bs[1]) : 'None'], ['Oversized Slab', r.over && cfg.oversized ? qty(1, PRICES.oversized) : 'None']];
+  ['0" - 3/4"', '3/4" - 18"', '18" - 42"'].forEach((l, i) => { if (cfg.corners[i]) right.push(['Corner Radius ' + l, 'Qty: ' + cfg.corners[i]]); });
+  ['Cooktop', 'Faucet', 'Outlet'].forEach((l, i) => { if (cfg.cutouts[i]) right.push([l + ' Cutout', 'Qty: ' + cfg.cutouts[i]]); });
+  right.push(['Ignore min sqft', 'False']);
+  const tbl = (rows, off) => '<table class="pdt">' + rows.map((x, i) => '<tr' + ((off + i) % 2 === 0 ? ' class="sh"' : '') + '><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>';
+  const price = (r.was > r.total ? '<s>' + money(r.was) + '</s><br>' : '') + '<b class="pg">' + money(r.total) + '</b>';
+  let h = '<div class="ppage"><h2>PRODUCT SUMMARY</h2><table class="pst"><thead><tr><th>Product Name</th><th>Total Square Footage</th><th>Color</th><th>Edge Style</th><th>Total</th></tr></thead><tbody><tr><td>Custom Natural Stone Countertop</td><td>' + r.sqft + '</td><td>' + esc(r.col.name) + '</td><td>' + edge + '</td><td class="ptd">' + price + '</td></tr></tbody></table>' +
+    '<h2>PRODUCT DETAILS</h2><div class="pdw">' + tbl(left, 0) + tbl(right, left.length) + '</div>' + foot(1) + '</div>';
+  h += '<div class="ppage"><h2>COUNTERTOP PREVIEW: COUNTERTOP 1</h2><div class="pbox">' + cfg.shapes.map(s => '<div class="psh">' + ppShape(s, 640, cfg.shapes.length > 1 ? 380 : 520) + '</div>').join('') + '</div>' + foot(2) + '</div>';
+  const dimRow = (s, i) => { const d = s.dims, k = s.type === 'bat' ? 6 : (s.type === 'rect' ? 2 : 4); let tds = ''; for (let j = 0; j < 6; j++) tds += '<td>' + (j < k ? d[j] + ' in' : '') + '</td>'; return '<tr><td>Shape ' + (i + 1) + '</td>' + tds + '<td>' + r.st[i].sqft + ' sq. ft.</td></tr>'; };
+  h += '<div class="ppage"><table class="pst pdm"><thead><tr><th>Shape / Dimensions</th>' + 'abcdef'.split('').map(l => '<th>' + l + '</th>').join('') + '<th>Area</th></tr></thead><tbody>' + cfg.shapes.map(dimRow).join('') + '</tbody></table>' + foot(3) + '</div>';
+  let el = document.getElementById('printdoc'); if (!el) { el = document.createElement('div'); el.id = 'printdoc'; document.body.appendChild(el); }
+  el.innerHTML = '<div class="ptb"><b>Print preview &middot; 3 pages <span style="font-weight:400;opacity:.7">&middot; if the print dialog does not open, open the prototype in its own tab</span></b><button class="g" id="ppclose">Close</button><button id="ppgo">Print</button></div>' + h;
+  el.querySelector('#ppclose').onclick = () => el.classList.remove('show');
+  el.querySelector('#ppgo').onclick = () => { try { window.print(); } catch (e) { toast('Printing is blocked in this preview frame. Open the prototype in its own browser tab to print.'); } };
+  return el;
+}
+function printView() { const el = printDoc(); el.classList.add('show'); el.scrollTop = 0; setTimeout(() => { try { window.print(); } catch (e) { } }, 120); }
+
+
+/* ---------- screens ---------- */
+function stars(n) { return '<span class="stars" aria-label="' + n + ' out of 5 stars">' + [1, 2, 3, 4, 5].map(i => i <= Math.floor(n) ? '&#9733;' : (i - n < 1 ? '<span class="half">&#9733;</span>' : '&#9734;')).join('') + '</span>'; }
+function pip() {
+  const col = COLORS_BY(DOT_COLORS)(S.cfg.color);
+  const th = ['hero-pitaya', 'thumb2', 'thumb3', 'thumb4', 'thumb5'];
+  const acc = [['Product Overview', '<p>Natural granite is one of the most durable materials for kitchen countertops. Each slab has its own pattern, so your countertop will vary from the sample.</p><ul><li>3 cm polished finish</li><li>Eased edge included, upgrade edges in the configurator</li><li>Delivery and basic installation are included</li></ul>'], ['Specifications', '<div class="pr"><span>Material</span><b>Granite</b></div><div class="pr"><span>Thickness</span><b>3 cm</b></div><div class="pr"><span>Finish</span><b>Polished</b></div><div class="pr"><span>Brand</span><b>Stonemark Granite</b></div>'], ['Questions & Answers', '<p>246 questions answered by customers and Home Depot associates.</p>'], ['Customer Reviews', '<p>4.1 out of 5 stars from 13,639 reviews.</p>']];
+  return header() + '<main class="pip"><nav class="bc"><a>Home</a> / <a>Kitchen</a> / <a>Countertops</a> / <a>Granite Countertops</a></nav><div class="pip-top"><section class="card pip-gal"><span class="tag">Top Rated</span><small>Custom</small><h1>Granite Countertop</h1><div class="rate">' + stars(3.5) + ' <small>(1603)</small> <a href="#" data-act="noop">Questions &amp; Answers (246)</a></div><div class="gal"><div class="gal-th">' + th.map((t, i) => '<button class="' + (i === galleryIdx ? 'on' : '') + '" data-act="gal" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"><img src="' + A(t) + '" alt=""></button>').join('') + '</div><button class="gal-main" data-act="galopen" aria-label="Open gallery"><img src="' + A(th[galleryIdx]) + '" alt="Granite kitchen"><span>Hover image to Zoom</span></button></div><button class="roomvo" data-act="roomvo"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h1.5V6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3"/></svg>See This In My Room</button></section>' +
+    '<aside class="pip-side"><div class="card pbox"><div class="pp"><span class="sb"><img src="' + A('badge') + '" alt="Special Buy"></span><div><small>Starting At</small><div class="big">$' + Math.floor(DOT_COLORS[0].price) + '<sup>40</sup><small>*</small> <small>/sq. ft.</small></div></div></div><div class="fin"><img src="' + A('cc-icon') + '" alt=""><span>12 Months Special Financing** available on purchases of $299 or more. <a href="#" data-act="credit">Apply Now</a></span></div></div><div class="card"><p>View current slabs at your local showroom or slab yard. This is available depending on location and job size and can be discussed during your initial phone call with the service provider after initial payment.</p></div><div class="card"><ul><li>Natural stone that resists stains, scratches, heat and impact</li><li>Purchase samples online or pick up free in store</li><li>Delivery and basic installation is included</li></ul><a href="#" data-act="noop">View More Details</a></div><div class="card"><button class="primary" data-act="design">Design and Purchase</button><p class="fine">* Order a minimum of 25 sq. ft. to receive applicable promo pricing.</p></div><div class="card"><a href="#" class="cmp" data-act="compare">Compare Surface Materials</a></div><div class="card how"><b>How it Works</b>' + [['Design and Purchase', 'Step 1', '<p>Design your free countertop estimate online to fit your style and budget. Build with confidence knowing that a professional will double check the measurements entered to ensure a perfect fit.</p><p>Not ready to build? Purchase samples online or pick up free in store.</p><p>If you need assistance, you can schedule your free in-store design consultation to confirm design and installation decisions. When you\'re ready you can purchase your project quote online and schedule an in-home professional measure.</p><p><b>Call 888-469-8956 for free expert assistance throughout the process.</b></p>'], ['Professional Measure', 'Step 2', '<p>A Home Depot Authorized Service Provider will contact you within two business days to schedule your professional measurement session. They will come to your home to measure your space and create a template for you to approve that ensures a perfect fit.</p><p>If the measurement and specifications you enter in the build and buy estimate are changed, the professional will adjust the cost accordingly.</p>'], ['Deliver and Install', 'Step 3', '<p>Once your new custom countertops have been fabricated, the installer will remove your existing countertops if needed and install new countertops. Your countertop will be created, delivered, and installed based on the professional, precise template – typically within two weeks of your measurement.</p><p><b>Delivery and basic installation are included in price.</b></p>']].map((h, i) => '<div class="acc"><button data-act="acc" data-id="h' + i + '" aria-expanded="false"><span><b>' + h[0] + '</b><small>' + h[1] + '</small></span><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5l8 8 8-8"/></svg></i></button><div class="acc-b" id="acc-h' + i + '" hidden>' + h[2] + '</div></div>').join('') + '</div></aside></div>' +
+    '<section class="card csec colors" id="pipcolors"></section>' + acc.map((a, i) => '<div class="acc big"><button data-act="acc" data-id="b' + i + '" aria-expanded="false"><span><b>' + a[0] + '</b></span><i class="or">&#8964;</i></button><div class="acc-b" id="acc-b' + i + '" hidden>' + a[1] + '</div></div>').join('') + '<h2 class="rel">Related Searches</h2><div class="chips">' + ['beige countertop', 'antimicrobial granite countertop', 'granite countertop', '100 in. granite countertop'].map(c => '<span>' + c + '</span>').join('') + '</div></main>' + footer();
+}
+function conf() {
+  const c = S.cfg;
+  return header() + '<main class="conf"><nav class="bc"><a>&hellip; Countertops</a> / <a>Granite Countertops</a></nav><div class="conf-g"><div class="conf-main"><section class="card title"><h1>Customize Your Granite Countertop</h1><p>Enter your project\'s installation ZIP code. Then, select your store for product availability.</p><div class="locbox"><b>Installation ZIP Code</b><div id="zipv">' + esc(c.zip) + '</div><b>Your Store</b><div>' + esc(c.store.name) + '<br>' + esc(c.store.addr) + '<br>' + esc(c.store.city) + '</div></div><a href="#" class="lnk" data-act="editloc">Edit Location</a></section><div id="confroot"></div></div><aside class="conf-side"><div class="card psum" id="psum"></div></aside></div><p class="disc"><b>Important Disclaimer:</b> This price is based on the measurements and choices you have provided. Pricing may change once measurements and selections are finalized at your on-site appointment. Any price adjustments resulting from the professional measure are subject to your review and written approval.</p></main><div class="mbar" id="mbar"></div>' + footer();
+}
+function totalDue() { const r = R(); return Math.round((r.total - (S.promo ? 100 : 0)) * 100) / 100; }
+function cart() {
+  const r = R(), c = S.cfg, col = r.col;
+  if (S.removed || !S.sent) {
+    return '<div class="cart-h"><a href="#pip"><img src="' + A('logo') + '" alt="The Home Depot"></a><div><small>You\'re shopping</small><b>Custom Countertops</b></div></div><main class="cart"><div class="card empty"><h2>' + (S.removed ? 'Your estimate is empty' : 'You have no saved design yet') + '</h2><p>Design a countertop and press Update My Countertop to see your estimate here.</p><a class="primary" href="#conf">Design a countertop</a></div></main>';
+  }
+  const monthly = Math.ceil(r.total / 6);
+  const due = totalDue();
+  return '<div class="cart-h"><a href="#pip"><img src="' + A('logo') + '" alt="The Home Depot"></a><div><small>You\'re shopping</small><b>Custom Countertops</b></div><span class="wel">Welcome ' + ico.user + '</span></div><main class="cart"><div class="cart-g"><div class="cart-main"><div class="paybar"><img src="' + A('cc-card') + '" alt=""><div><b>Pay $' + monthly + ' per Month* When You Use Your Card</b><p>$' + monthly + ' per month* suggested payments with 6 months financing on this ' + money(r.total) + ' purchase. <a href="#" data-act="credit">View Details</a></p></div><div class="pb-r"><small>Don\'t have a card?</small><button class="ghostb" data-act="credit">Apply Now</button></div></div><h1>Countertops Design</h1><h2 class="ed">Estimate Details <button class="prt" data-act="print"><svg class="prt-i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v7H7z" fill="#fff"/><circle cx="17.5" cy="12" r=".6" fill="currentColor"/></svg> Print</button></h2><div class="ct-h"><span>Item</span><span>Item Total</span></div><div class="ct-i"><img src="' + A(col.img) + '" alt="' + esc(col.name) + '"><div class="ct-d"><b>Custom Granite Countertop</b><p>Countertop Sq. Ft.: ' + r.sqft + ' sq. ft.<br>Color: ' + esc(col.name) + '<br>Edge Style: ' + EDGES.find(e => e[1] === c.edge)[0] + '</p><a href="#" data-act="pdet">Product Details</a> | <a href="#conf">Edit</a></div><div class="ct-p">' + money(r.total) + '<s>' + money(r.was) + '</s><span class="sv">Save ' + r.pct + '%</span></div></div><div class="rm"><a href="#" data-act="remove">Remove</a></div><h2 class="wn">What\'s Next</h2><ol class="steps"><li class="done"><i>1</i><b>Design</b><p>Done! You\'ve already created your countertop design.</p></li><li class="cur"><i>2</i><b>Purchase</b><p>Review and purchase your countertop. Or finalize your design with a kitchen designer.</p></li><li><i>3</i><b>Measurement</b><p>An Authorized Service Provider will call you within two business days to schedule your professional measure.</p></li><li><i>4</i><b>Final Approval</b><p>Approve the final countertop design. Pricing may change once measurements and selections are finalized at your on-site appointment.</p></li><li><i>5</i><b>Deliver / Install</b><p>Your countertop will be delivered and installed, approximately two weeks of your professional measurement.</p></li></ol></div>' +
+    '<aside class="cart-side"><div class="card"><h3>Estimate Summary</h3><div class="pr"><b>Subtotal</b><b>' + money(r.was) + '</b></div><div class="pr g"><span>Savings</span><span>-' + money(r.save + (S.promo ? 100 : 0)) + '</span></div><div class="pr g"><span>Delivery</span><span>INCLUDED</span></div><div class="pr g"><span>Basic Installation</span><span>INCLUDED</span></div><div class="pr"><span>Sales Tax <small>(Determined in later step)</small></span><span>- - -</span></div><div class="pr tot"><b>Pretax Total</b><b class="big">$' + Math.floor(due).toLocaleString('en-US') + '<sup>' + due.toFixed(2).split('.')[1] + '</sup></b></div><p class="sv"><b>You Saved ' + Math.round((r.save + (S.promo ? 100 : 0)) / (r.was) * 100) + '% OFF</b> Your Items</p>' + (S.promo ? '<p class="sv">Promo code ' + esc(S.promo) + ' applied (-$100.00) <a href="#" data-act="unpromo">Remove</a></p>' : '<a href="#" data-act="promo">Have a Promo Code?</a><div id="promobox" hidden><div class="em"><input id="promoin" placeholder="Enter promo code" aria-label="Promo code"><button data-act="applypromo">Apply</button></div><p class="fine">Demo code: SAVE100</p><p class="err" id="perr" hidden>That code is not valid.</p></div>') + '<button class="primary" data-act="checkout">Checkout</button></div><div class="card"><p><b>Get $100 OFF* and pay ' + money(r.total - 100) + ' instead</b> on your qualifying purchase, plus receive 6 months everyday financing* on purchases over $299 when you open a new card.</p><div class="ap"><img src="' + A('cc-card') + '" alt=""><button class="ghostb" data-act="credit">Apply Now</button> <a href="#" data-act="credit">See Terms</a></div></div></aside></div></main>' + footer();
+}
+function email() {
+  const r = R(), col = r.col;
+  return '<div class="mail-bg"><p class="mail-top">To view this email as a web page, click <a href="#" data-act="noop">here.</a></p><div class="mail"><div class="mail-h"><img src="' + A('logo') + '" alt="The Home Depot" class="mlogo"><b>How doers<br>get more done.</b><span class="app">DOWNLOAD<br>OUR APP</span></div><div class="mail-rule"></div><div class="mail-hero"><h2>THANK YOU FOR STARTING<br>A PROJECT TODAY.</h2><button class="primary" data-act="viewest">View Your Estimate</button></div><div class="mail-it"><img src="' + A(col.img) + '" alt=""><div><p>Custom Granite Countertop</p><p><b>Color:</b> ' + esc(col.name) + '</p><p><b>Total Square Footage:</b> ' + r.sqft + ' sq. ft.</p><p><b>Edge Style:</b> ' + EDGES.find(e => e[1] === S.cfg.edge)[0] + '</p></div><div class="mail-t"><div class="pr"><b>Subtotal</b><b>' + money(r.total) + '</b></div><div class="pr"><span>Delivery</span><b class="g">INCLUDED</b></div><div class="pr"><span>Basic Installation</span><b class="g">INCLUDED</b></div><div class="pr"><span>Sales Tax</span><span>---</span></div></div></div><div class="mail-tot"><a href="#conf">Edit project</a><div><b>Total</b> <span class="big">$' + Math.floor(r.total).toLocaleString('en-US') + '<sup>' + r.total.toFixed(2).split('.')[1] + '</sup></span></div></div><div class="mail-c"><h3>Ready to get started?</h3><p>Go back to your cart by clicking the button below and keep the ball rolling on your beautiful new countertops.</p><button class="ghostb" data-act="viewest">View Your Estimate</button></div><div class="mail-c"><h3>Have questions about your design?</h3><p>Connect with one of our design experts to review your project, explore alternatives, or finalize details before you order.</p><div class="mail-2"><div><p>Schedule a virtual / web design consultation</p><a href="#" data-act="noop">Schedule</a></div><div><p>Speak now with our design team at 1-888-469-8956, available 7 days a week.</p><a href="#" data-act="noop">Call Now</a></div></div></div><div class="mail-s"><p>Sincerely,</p><b>The Home Depot ' + esc(S.cfg.store.name.split(' ')[0]) + '</b><small>STORE #0528<br>1515 N CENTRAL EXPY<br>MCKINNEY, TX 75070<br>(972)569-9909<br>M-SAT. 6AM - 10PM<br>SUN. 8AM - 8PM</small></div><div class="mail-f"><h3>Special Financing Available</h3><div class="mail-fi"><img src="' + A('cc-card') + '" alt=""><div><b>6 MONTHS EVERYDAY FINANCING* on purchases of $299 or more.</b><button class="ghostb" data-act="credit">Learn More</button></div></div><p class="legal">NO INTEREST IF PAID IN FULL WITHIN 6 MONTHS* on purchases of $299 or more. Interest will be charged to your account from the purchase date if the purchase balance is not paid in full within 6 months.</p></div><p class="mail-d">Please do not reply to this email as this is an automated reply from an unmonitored mailbox.<br>&copy; 2019 Home Depot Product Authority, LLC. All rights reserved.</p></div></div>';
+}
+function checkout() { return '<div class="cart-h"><a href="#pip"><img src="' + A('logo') + '" alt="The Home Depot"></a><div><small>Secure checkout</small><b>Custom Countertops</b></div></div><main class="cart"><div class="card empty"><h2>Checkout</h2><p>Checkout is outside the audited screens, so this is a placeholder. Your estimate total is <b>' + money(totalDue()) + '</b>.</p><a class="primary" href="#cart">Back to estimate</a></div></main>'; }
+
+/* ---------- ctx for the configurator ---------- */
+const ctx = { cfg: S.cfg, colors: DOT_COLORS, db: false,
+  res() { save(); const p = $('#psum'); if (p) p.innerHTML = ConfUI.panel(ctx); mbar(); },
+  modal(h, k) { modal(h, route === 'pip' ? 'drawer' : (k || '')); }, close: closeModal, howto: howTo, gen, credit,
+  sortfilter() { modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>Sort &amp; Filter</h3><label class="fl">Sort by<select id="sf-sort">' + [['top', 'Top Sellers'], ['low', 'Price: Low to High'], ['high', 'Price: High to Low'], ['name', 'Name: A to Z']].map(o => '<option value="' + o[0] + '"' + (ConfUI.UI.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label><label class="fl">Color family<select id="sf-fam">' + ['', 'Beige', 'Black', 'Brown', 'Gray', 'White'].map(f => '<option value="' + f + '"' + (ConfUI.UI.family === f ? ' selected' : '') + '>' + (f || 'All') + '</option>').join('') + '</select></label><div class="gbtns"><button class="ghostb" data-act="sfclear">Clear All</button><button class="primary" data-act="sfdone">Done</button></div>', 'sheet'); },
+  onPrimary() {
+    const bad = S.cfg.shapes.findIndex(s => shapeError(s));
+    if (bad >= 0) { S.cfg.active = bad; ConfUI.upd(['measure']); toast('Fix the measurements for Shape ' + (bad + 1) + ' first.'); $('#sec-measure').scrollIntoView({ behavior: 'smooth' }); return; }
+    S.sent = true; S.removed = false; save();
+    toast('Email sent: “Thank you for starting a project”. <a href="#email">View the email</a>', 6000); nav('cart');
+  } };
+function mbar() { const b = $('#mbar'); if (!b) return; const r = R(); b.innerHTML = '<div class="mb-r"><b class="mb-p">' + money(r.total) + '</b><small>' + r.sqft + ' sq. ft. | ' + esc(r.col.name) + '</small></div><button class="ghostb" data-act="summary">Summary</button><button class="primary" data-act="primary2">Update My Countertop</button>'; }
+
+/* ---------- router ---------- */
+function nav(r) { if (location.hash.slice(1) === r) render(); else location.hash = r; }
+function render() {
+  const r = location.hash.slice(1) || 'pip'; route = ['pip', 'conf', 'cart', 'email', 'checkout'].includes(r) ? r : 'pip';
+  closeModal();
+  root.innerHTML = { pip, conf, cart, email, checkout }[route]();
+  root.dataset.route = route; ConfUI.UI.side = route === 'pip';
+  if (route === 'conf') { ConfUI.mount($('#confroot'), ctx); $('#psum').innerHTML = ConfUI.panel(ctx); mbar(); }
+  if (route === 'pip') ConfUI.mount($('#pipcolors'), ctx, ['color']);
+  const sc = document.scrollingElement; if (window.__MOBILE__) { const p = $('#phone'); if (p) p.scrollTop = 0; } else window.scrollTo(0, 0);
+  document.title = 'Countertops Dotcom Prototype · Batwing';
+  const sel = $('#jump'); if (sel) sel.value = route;
+}
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act;
+  if (el.tagName === 'A' && act) e.preventDefault();
+  switch (act) {
+    case 'mbg': if (e.target === el) closeModal(); break;
+    case 'closemodal': closeModal(); break;
+    case 'design': nav('conf'); break;
+    case 'gal': galleryIdx = +el.dataset.i; render(); break;
+    case 'galopen': { const th = ['hero-pitaya', 'thumb2', 'thumb3', 'thumb4', 'thumb5']; modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><img class="galbig" src="' + A(th[galleryIdx]) + '" alt="Granite kitchen">', 'gallery'); break; }
+    case 'roomvo': modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>See This In My Room</h3><p>The room visualizer is a third-party tool and is not part of this prototype.</p><button class="primary" data-act="closemodal">Close</button>', 'sm'); break;
+    case 'acc': { const b = $('#acc-' + el.dataset.id); b.hidden = !b.hidden; el.setAttribute('aria-expanded', !b.hidden); el.classList.toggle('open', !b.hidden); break; }
+    case 'editloc': editLocation(); break;
+    case 'updateloc': updateLoc(); break;
+    case 'storepick': { STORE_PICK = +el.dataset.i; $$('.el-card').forEach((b, i) => { b.classList.toggle('on', i === STORE_PICK); b.setAttribute('aria-pressed', i === STORE_PICK); }); break; }
+    case 'morestores': storeModal(); break;
+    case 'makestore': { const z = ($('#szip') || {}).value || S.cfg.zip; applyStore(+el.dataset.i, /^\d{5}$/.test(z) ? z : S.cfg.zip); break; }
+    case 'storesearch': { const z = $('#szip').value.trim(); if (!/^\d{5}$/.test(z)) { toast('Enter a 5-digit ZIP code.'); break; } $('#smn').textContent = '43 stores within 30 miles of ' + z; break; }
+    case 'storemap': case 'storefinder': toast('Maps and the store finder are outside this prototype.'); break;
+    case 'hmshape': { $$('.hm-tile').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('#hm-body').innerHTML = hmBody(el.dataset.k); break; }
+    case 'genpick': GEN.img = A(el.dataset.e); GEN.seed = el.dataset.e.length * 7; GEN.step = 1; genRender(); break;
+    case 'gengo': genGo(); break;
+    case 'genuse': { const s = S.cfg.shapes[0]; if (s.type !== 'rect') S.cfg.shapes[0] = newShape('rect', 1); S.cfg.shapes[0].dims[0] = GEN.w; S.cfg.shapes[0].dims[1] = GEN.h; S.cfg.active = 0; closeModal(); ConfUI.upd(['measure']); ctx.res(); toast('Measurements applied to Shape 1.'); break; }
+    case 'credit': credit(); break;
+    case 'print': printView(); break;
+    case 'pdet': productDetails(); break;
+    case 'remove': S.removed = true; save(); render(); break;
+    case 'promo': $('#promobox').hidden = false; break;
+    case 'applypromo': { const v = $('#promoin').value.trim().toUpperCase(); if (v === 'SAVE100') { S.promo = v; save(); render(); } else $('#perr').hidden = false; break; }
+    case 'unpromo': S.promo = ''; save(); render(); break;
+    case 'checkout': nav('checkout'); break;
+    case 'viewest': toast('Opening your estimate'); nav('cart'); break;
+    case 'primary2': ctx.onPrimary(); break;
+    case 'summary': { const r = R(); modal('<button class="x" data-act="closemodal" aria-label="Close">&times;</button><h3>Summary</h3><div class="pr tot"><b>' + money(r.total) + '</b><small>' + r.sqft + ' sq. ft.</small></div>' + specRows(S.cfg, r).map(x => '<div class="pr"><span>' + esc(x[0]).replace(/^ {2}/, '&nbsp;&nbsp;') + '</span><b>' + esc(x[1]) + '</b></div>').join('') + '<button class="primary" data-act="primary2">Update My Countertop</button>', 'sheet'); break; }
+    case 'sfdone': ConfUI.UI.sort = $('#sf-sort').value; ConfUI.UI.family = $('#sf-fam').value; ConfUI.UI.shown = 12; closeModal(); ConfUI.upd(['color']); break;
+    case 'sfclear': ConfUI.UI.sort = 'top'; ConfUI.UI.family = ''; ConfUI.UI.q = ''; closeModal(); ConfUI.upd(['color']); break;
+    case 'primary': ctx.onPrimary(); break;
+    case 'noop': break;
+    default: if (el.closest('#modal') || el.closest('#psum')) ConfUI.handle(e);
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'genfile') genFile(e.target.files[0]); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modalEl.hidden) closeModal(); });
+/* prototype controls */
+(function () {
+  const j = $('#jump'); if (j) { j.innerHTML = [['pip', 'Product page'], ['conf', 'Configurator'], ['cart', 'Pirate Cart'], ['email', 'Email'], ['checkout', 'Checkout']].map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join(''); j.onchange = () => nav(j.value); }
+  const bd = $('#bwdemo'); if (bd) bd.onclick = () => { const c = newConfig(DOT_COLORS); Object.keys(S.cfg).forEach(k => delete S.cfg[k]); Object.assign(S.cfg, c); S.cfg.shapes[0] = newShape('bat', 1); S.cfg.active = 0; S.sent = true; S.removed = false; S.promo = ''; save(); nav('cart'); render(); toast('Batwing example loaded. This is the cart after Update My Countertop.'); };
+  const rs = $('#reset'); if (rs) rs.onclick = () => { const c = newConfig(DOT_COLORS); Object.keys(S.cfg).forEach(k => delete S.cfg[k]); Object.assign(S.cfg, c); S.sent = false; S.removed = false; S.promo = ''; save(); nav('pip'); render(); toast('Prototype reset.'); };
+})();
+/* responsive: switch to the mobile layout when the app is narrow */
+(function () { const app = document.getElementById('app'); const ro = new ResizeObserver(en => { const w = en[0].contentRect.width; app.classList.toggle('m', w < 720); }); ro.observe(app); })();
+render();
+</script>
+
+</body></html>
