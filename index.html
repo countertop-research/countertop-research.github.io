@@ -869,6 +869,9 @@ function batSVG(s, color, err, mode) {
   if (sp[0] !== undefined) out += stripFor(0, Lp(0, 0), Lp(a, 0), -BAT_S, -BAT_C);
   if (sp[2] !== undefined) out += stripFor(2, P(0, 0), P(c, 0), 0, -1);
   if (sp[4] !== undefined) out += stripFor(4, Rp(0, 0), Rp(e, 0), BAT_S, -BAT_C);
+  const wallLine = (p0, p1, nx0, ny0) => { const [nx, ny] = rt(nx0, ny0), fm = n => n.toFixed(1); return '<line x1="' + fm(p0[0] + nx * 4) + '" y1="' + fm(p0[1] + ny * 4) + '" x2="' + fm(p1[0] + nx * 4) + '" y2="' + fm(p1[1] + ny * 4) + '" stroke="#000" stroke-width="4"/>'; };
+  if (!err && s.wall && s.wall[1]) out += wallLine(Lp(a, 0), Lp(a, b), -BAT_C, BAT_S);
+  if (!err && s.wall && s.wall[5]) out += wallLine(Rp(e, 0), Rp(e, f), BAT_C, BAT_S);
   const go = i => sp[i] !== undefined ? BG + sp[i] + 14 : off;
   guide('C', P(0, 0), P(c, 0), 0, -1, go(2), 6);
   guide('A', Lp(0, 0), Lp(a, 0), -BAT_S, -BAT_C, go(0), 6);
